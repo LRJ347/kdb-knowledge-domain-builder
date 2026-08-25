@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm install
+      - run: npm install --legacy-peer-deps
       - name: Typecheck
         run: npx tsc -p tsconfig.json --noEmit
       - name: Full regression (34+ suites)

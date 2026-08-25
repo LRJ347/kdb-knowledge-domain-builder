@@ -55,6 +55,12 @@
     "@deepseek-ai/dsh-storage": "*",
     "@deepseek-ai/dsh-tools": "*"
   },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/dsh-llm": { "optional": true },
+    "@deepseek-ai/dsh-skill": { "optional": true },
+    "@deepseek-ai/dsh-storage": { "optional": true },
+    "@deepseek-ai/dsh-tools": { "optional": true }
+  },
   "dependencies": {
     "@huggingface/transformers": "^4.2.0",
     "ajv": "^8.17.1",
