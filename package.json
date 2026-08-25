@@ -1,0 +1,67 @@
+{
+  "name": "@dsh-external/kb-builder",
+  "version": "0.6.0",
+  "description": "KDB 知识域蒸馏构建器：把领域数据包蒸馏为高质量可用知识域（DSH 插件形态，M1-M5+P1）",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "kb": "lib/cli/index.js"
+  },
+  "main": "./lib/index.js",
+  "types": "./lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "schema",
+    "scripts",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "dsh-plugin.json",
+    "!scripts/gen-delivery.mjs"
+  ],
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh-plugin",
+    "knowledge-domain",
+    "distillation"
+  ],
+  "dsh": {
+    "tools": "dsh-plugin.json"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:validator": "node tests/validator/run.mjs && node tests/validator/run-ajv.mjs",
+    "test:smoke": "node tests/validator/run.mjs && node tests/validator/run-ajv.mjs && node tests/workflow/pipeline.smoke.mjs && node tests/smoke/photography/seed-to-kit.mjs && node tests/workflow/knowledge-firewall.mjs && node tests/workflow/firewall-e2e.mjs && node tests/workflow/knowledge-identity.mjs && node tests/workflow/prompt-crystal-path.mjs && node tests/workflow/migration.mjs && node tests/workflow/kdb-bench.mjs && node tests/workflow/cost-budget.mjs && node tests/workflow/arbitration.mjs && node tests/workflow/host-arbiter.mjs && node tests/workflow/v04-governance.mjs && node tests/workflow/graph-transfer.mjs && node tests/workflow/vector-store.mjs && node tests/workflow/cli-smoke.mjs && node tests/workflow/build-opt.mjs && node tests/workflow/bug-hunt.mjs && node tests/workflow/cross-source.mjs && node tests/workflow/anchor-extractor.mjs && node tests/workflow/tier-gate.mjs && node tests/workflow/semantic-mainline.mjs && node tests/workflow/quality-hardening.mjs",
+    "test": "npm run test:validator && npm run test:smoke",
+    "verify:host": "node scripts/verify-host.mjs",
+    "verify": "npm run typecheck && npm run test && npm run verify:host",
+    "check": "node scripts/release-check.mjs"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-skill": "*",
+    "@deepseek-ai/dsh-storage": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^4.2.0",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "domain_id": "drama-short-v1",
+  "domain": "短剧导演",
+  "version": "1.0.0",
+  "builder_version": "0.1.0",
+  "verification_version": "1.1.7",
+  "boundary": { "includes": ["叙事结构"], "excludes": [] },
+  "authority": { "S": "多书独立证据链 >=2", "A": "单书经典+案例印证", "B": "专家经验（署名）", "C": "公开数据（带出处）", "D": "未知等级" },
+  "validation": { "v_ref": "done", "v_real": "done", "v_neg": "done", "v_e2e": "done", "v4_gate": "pass" },
+  "compatibility": { "schema_version": "1.0.0", "min_consumer_version": "0.5.0" },
+  "lifecycle": { "created_at": "2026-08-22T08:00:00Z", "last_verified_at": "2026-08-22T14:00:00Z", "next_review_due": "2026-09-22T00:00:00Z" },
+  "quality_gates": {
+    "traceability_rate": 1.0, "tier_sa_ratio": 0.65, "verification_pass_rate": 1.0,
+    "conflict_explicit_rate": 1.0, "coverage_rate": 1.0, "dangling_rate": 0.0,
+    "claim_multi_support_rate": 0.85,
+    "graph_health": { "isolated_ratio": 0.0, "dangling_edges": 0, "cycles": 0 },
+    "status": "PASSED"
+  },
+  "sandbox": { "enabled": true, "entry_count": 3, "max_sandbox_age_days": 30 }
+}

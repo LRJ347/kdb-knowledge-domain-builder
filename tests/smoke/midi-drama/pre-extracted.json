@@ -1,0 +1,73 @@
+{
+  "claims": [
+    {
+      "claim_statement": "摄像机画幅是一个二维窗口（frame），现实世界被记录为二维图形，纵深只是错觉",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.1 给观众展示什么", "pages": "p4" },
+      "chain_level": "L3", "confidence": 0.85, "role": "support"
+    },
+    {
+      "claim_statement": "宽高比（aspect ratio）是画幅宽度与高度的比率，如 4:3、16:9、1.85:1；所有高清视频为 16:9",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.2 宽高比", "pages": "p5-6" },
+      "chain_level": "L3", "confidence": 0.9, "role": "support"
+    },
+    {
+      "claim_statement": "无论画幅和宽高比是多少，电影语言的基本语法规则不变（九十多年几乎没变）",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.2 宽高比", "pages": "p6" },
+      "chain_level": "L3", "confidence": 0.75, "role": "support"
+    },
+    {
+      "claim_statement": "中景（MS）是几乎最接近人类观察周围环境的景别，观察者与被摄对象距离约 1.52-3.04 米",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.3 基本构建模块", "pages": "p8-9" },
+      "chain_level": "L3", "confidence": 0.85, "role": "support"
+    },
+    {
+      "claim_statement": "特写（CU）是比较亲密的镜头，放大影像提供具体细节信息",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.3 基本构建模块", "pages": "p8" },
+      "chain_level": "L3", "confidence": 0.9, "role": "support"
+    },
+    {
+      "claim_statement": "远景（LS，也称广角 WS）是包容性镜头，包含人物环境关系，环境占比更大",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.3 基本构建模块", "pages": "p9-10" },
+      "chain_level": "L3", "confidence": 0.9, "role": "support"
+    },
+    {
+      "claim_statement": "景别选择由导演/摄影师决定，决策问句是『如果我是观众，我想看到的是什么』",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.3 基本构建模块", "pages": "p10" },
+      "chain_level": "L3", "confidence": 0.85, "role": "support"
+    },
+    {
+      "claim_statement": "基本景别三种（中景/特写/远景），拓展家族九种（大远景→极特写）；摄影机高度与被摄对象眼睛一致为中性的标准机位",
+      "source_ref": { "ref": "镜头的语法（汤普森/鲍恩）", "chapter": "§1.4 基本景别的拓展家族", "pages": "p10-11" },
+      "chain_level": "L3", "confidence": 0.8, "role": "support"
+    }
+  ],
+  "drafts": [
+    {
+      "id": "draft-aspect-ratio", "type": "concept", "title": "宽高比（aspect ratio）",
+      "core": "画幅宽度与高度的比率；4:3（标清）与 16:9（高清）为电视世代标准。",
+      "detail": "×无论画幅如何变化，电影语言语法规则不变（§1.2 强调）。",
+      "boundary": ["胶片遮幅格式（1.85:1/2.4:1）不在本书展开", "竖屏 9:16 未在本章讨论"],
+      "counter_examples": [],
+      "evidence_pre": ["宽高比", "16:9", "语法规则不变"], "cross_books": 1
+    },
+    {
+      "id": "draft-shot-distancing", "type": "principle", "title": "景别即距离（观察者距离决定景别）",
+      "core": "中景≈1.52-3.04 米观察距离——最接近人类日常观看方式；特写=放大细节；远景=环境关系。",
+      "detail": "景别选择问『观众想看什么』；基本景别 3 种、拓展九种（大远景→极特写）。",
+      "boundary": ["被摄对象大小与镜头焦距也影响景别（书后文展开）"],
+      "counter_examples": [],
+      "evidence_pre": ["中景", "特写", "远景", "观众"], "cross_books": 1
+    },
+    {
+      "id": "draft-frame-window", "type": "term", "title": "画幅（frame）",
+      "core": "摄影机取景的二维窗口，现实世界在其中被记录为二维图形；纵深为错觉。",
+      "detail": "画幅有明确边缘；宽高比描述其宽高关系。",
+      "boundary": ["纵深错觉的具体机制在第二章展开"],
+      "counter_examples": [],
+      "evidence_pre": ["画幅", "二维"], "cross_books": 1
+    }
+  ],
+  "links": [
+    { "from": "term/frame-window", "to": "concept/aspect-ratio", "type": "belongs_to" }
+  ]
+}

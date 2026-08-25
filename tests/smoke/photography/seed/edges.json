@@ -1,0 +1,9 @@
+[
+  { "from": "term/over-the-shoulder", "to": "concept/axis-180", "type": "belongs_to" },
+  { "from": "framework/storyboard-flow", "to": "principle/shot-emotion-mapping", "type": "uses" },
+  { "from": "framework/storyboard-flow", "to": "concept/axis-180", "type": "uses" },
+  { "from": "framework/storyboard-flow", "to": "principle/angle-relative", "type": "uses" },
+  { "from": "principle/shot-emotion-mapping", "to": "case/positive-reverse-shot", "type": "references" },
+  { "from": "framework/storyboard-flow", "to": "data/aspect-ratio", "type": "evidence" },
+  { "from": "concept/axis-180", "to": "case/positive-reverse-shot", "type": "references" }
+]

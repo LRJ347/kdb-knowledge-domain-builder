@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-pack/manifest.schema.json",
+  "title": "KDB 领域数据包清单（domain-pack/manifest.yaml）v1",
+  "description": "构建器输入契约。字段与 domain.yaml 的映射关系见 DESIGN.md §4.3（主要映射：boundary.inclus→domain.yaml.boundary、authority→domain.yaml.authority、review_cycle_days→lifecycle.next_review_due(计算) 等）。",
+  "type": "object",
+  "required": ["pack_id", "domain", "boundary", "sources", "config"],
+  "properties": {
+    "pack_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "→ domain.yaml.domain_id" },
+    "domain": { "type": "string", "minLength": 1, "description": "→ domain.yaml.domain" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "输入包版本（≠ 知识域版本）" },
+    "boundary": {
+      "type": "object",
+      "required": ["includes", "excludes"],
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "→ domain.yaml.boundary.includes（子域唯一来源）" },
+        "excludes": { "type": "array", "items": { "type": "string" }, "default": [] }
+      }
+    },
+    "authority": {
+      "type": "object",
+      "description": "→ domain.yaml.authority（域声明的权威定义；省略则用框架默认五级描述）",
+      "properties": {
+        "S": { "type": "string" }, "A": { "type": "string" }, "B": { "type": "string" },
+        "C": { "type": "string" }, "U": { "type": "string" }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "path", "format"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+          "type": { "type": "string", "enum": ["book", "case", "expert", "data"] },
+          "path": { "type": "string", "description": "文件/目录路径（相对 pack 根）" },
+          "format": { "type": "string", "enum": ["txt", "md", "pdf", "epub", "docx", "json", "jsonl", "yaml"] },
+          "role": { "type": "string", "description": "在本域的角色说明（如 核心教材/辅助案例/权威数据）" },
+          "meta": {
+            "type": "object",
+            "description": "书: title/author/year/publisher；案例: source_case/platform；数据: collected_at/url",
+            "properties": {
+              "title": { "type": "string" }, "author": { "type": "string" },
+              "year": { "type": "integer", "minimum": 1900 },
+              "source_case": { "type": "string" }, "platform": { "type": "string" },
+              "collected_at": { "type": "string", "format": "date-time" },
+              "url": { "type": "string", "format": "uri" }
+            }
+          },
+          "critical": { "type": "boolean", "default": true, "description": "true=critical 源（缺失→FAIL）；false=degraded 源（缺失→CONDITIONAL）" }
+        }
+      }
+    },
+    "config": {
+      "type": "object",
+      "required": ["build_mode"],
+      "properties": {
+        "build_mode": { "type": "string", "enum": ["gate", "auto", "cond"], "default": "gate" },
+        "min_source_check": { "type": "string", "enum": ["strict", "warn", "skip"], "default": "warn", "description": "kb_build step0 源需求检查策略" },
+        "max_rounds": { "type": "integer", "minimum": 1, "maximum": 5, "default": 3, "description": "验证失败重试上限（超限→CONDITIONAL）" },
+        "review_cycle_days": { "type": "integer", "minimum": 7, "default": 30, "description": "→ lifecycle.next_review_due 计算输入" },
+        "target_tier_sa_ratio": { "type": "number", "minimum": 0, "maximum": 1, "default": 0.6,
+          "description": "→ quality_gates.tier_sa_ratio 目标值（kb_plan 质量投影用）" }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "pack_id": "drama-short-v1",
+      "domain": "短剧导演",
+      "version": "0.1.0",
+      "boundary": { "includes": ["叙事结构", "分镜设计", "短剧商业"], "excludes": ["摄影器材硬件"] },
+      "authority": {
+        "S": "多书独立证据链 >=2", "A": "单书经典+案例印证", "B": "专家经验（署名）",
+        "C": "公开数据（带出处）", "U": "未验证【待查证】"
+      },
+      "sources": [
+        { "id": "mckee-story", "type": "book", "path": "sources/books/麦基·故事.epub", "format": "epub",
+          "role": "核心教材", "meta": { "title": "故事", "author": "罗伯特·麦基" }, "critical": true },
+        { "id": "case-bazong", "type": "case", "path": "sources/cases/霸总拆解.json", "format": "json",
+          "role": "案例（V-NEG+references）", "meta": { "source_case": "某爆款霸总短剧·第1集", "platform": "抖音短剧" }, "critical": false }
+      ],
+      "config": { "build_mode": "gate", "min_source_check": "warn", "max_rounds": 3, "review_cycle_days": 30, "target_tier_sa_ratio": 0.6 }
+    }
+  ]
+}

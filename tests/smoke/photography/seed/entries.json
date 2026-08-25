@@ -1,0 +1,96 @@
+[
+  {
+    "id": "term/over-the-shoulder", "type": "term", "title": "过肩镜头（OTS）",
+    "content": "越过角色肩部拍摄另一角色的镜头。三角机位系统基本机位之一，对话戏正反拍的核心构件：观众同时看到说话者的反应与倾听者的表情。",
+    "tier": "A",
+    "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位" }, { "ref": "大师镜头（第一卷）（肯沃斯）", "chapter": "§第一章" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-003", "role": "support" }, { "claim_id": "ledger:p-004", "role": "support" }],
+    "confidence": 0.87, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["分镜", "机位", "构图法则"], "subdomain": "构图法则", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "concept/axis-180", "type": "concept", "title": "动作轴线（180度线）",
+    "content": "两人视线连线构成180度假想线；机位只能在轴线一侧半圆内布置。越轴=银幕方向错乱。跳轴唯一合法时机：建立新轴线时。三角机位系统建立在此原则之上。",
+    "tier": "S",
+    "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§剪辑风格" }, { "ref": "镜头的语法（默卡多）", "chapter": "§对话与轴线" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-001", "role": "support" }, { "claim_id": "ledger:p-002", "role": "support" }, { "claim_id": "ledger:p-017", "role": "support" }, { "claim_id": "ledger:p-018", "role": "support" }],
+    "confidence": 0.9, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["分镜", "轴线", "构图法则"], "subdomain": "构图法则", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "principle/shot-emotion-mapping", "type": "principle", "title": "景别叙事功能映射",
+    "content": "景别按叙事功能选：特写=情绪/细节、中景=对话/肢体、全景=关系/环境。景别是连续谱而非离散档，构图以「前后连接关系」判断而非单张画面。",
+    "tier": "S",
+    "source_books": [{ "ref": "认识电影（贾内梯）", "chapter": "§场面调度" }, { "ref": "镜头的语法（默卡多）", "chapter": "§景别家族" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-007", "role": "support" }, { "claim_id": "ledger:p-008", "role": "support" }, { "claim_id": "ledger:p-009", "role": "support" }, { "claim_id": "ledger:p-010", "role": "support" }, { "claim_id": "ledger:p-011", "role": "support" }, { "claim_id": "ledger:p-012", "role": "support" }],
+    "confidence": 0.9, "lifecycle": { "status": "active" }, "version": "1.0",
+    "semantic_invariants": ["景别功能映射顺序不可颠倒", "特写=情绪是三档映射的核心"],
+    "tags": ["景别体系", "视听语法"], "subdomain": "景别体系", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "principle/low-angle-authority", "type": "principle", "title": "低角度=强势（习惯性联想）",
+    "content": "低角度镜头常被联想为强势/权威——这是习惯性联想而非语法规则。构图时应将其作为直觉工具而非绝对定理使用。",
+    "tier": "A",
+    "source_books": [{ "ref": "认识电影（贾内梯）", "chapter": "§角度" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-016", "role": "support" }],
+    "confidence": 0.74, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["角度", "视听语法"], "subdomain": "视听语法", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "principle/angle-relative", "type": "principle", "title": "角度语义相对化",
+    "content": "角度本身不传递权力，其语义由故事前后关系决定。低角度≠强势、高角度≠弱势，必须看故事需要什么（《公民凯恩》是反例）。",
+    "tier": "A",
+    "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§角度" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-015", "role": "support" }, { "claim_id": "ledger:p-016", "role": "counter" }],
+    "confidence": 0.82, "lifecycle": { "status": "active" }, "version": "1.0",
+    "semantic_invariants": ["角度语义必须由故事语境决定"], "tags": ["角度", "视听语法"], "subdomain": "视听语法", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "framework/storyboard-flow", "type": "framework", "title": "分镜设计流程",
+    "content": "把剧本段落转化为可拍摄、可剪辑的镜头序列。适用于对话戏与叙事戏；大规模动作场面需结合运动镜头调度。",
+    "steps": [
+      "读剧本划问答链（每镜头提问或回答；先答后问=制造悬念）",
+      "定视点（第一人称/受限第三人称/全知）",
+      "建轴线（主体视线连线，机位限定半圆一侧）",
+      "摆机位（三角系统：主镜头兜底+过肩/单人/特写正反拍）",
+      "按叙事功能选景别（情绪→特写；对话→中景；关系→全景）",
+      "写分镜表（先调度后编号，精确+清晰）",
+      "自查（轴线同侧/方向一致/视线匹配/主镜头存在/问答功能明确）"
+    ],
+    "tier": "A",
+    "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§影像化工作" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-003", "role": "support" }, { "claim_id": "ledger:p-005", "role": "support" }, { "claim_id": "ledger:p-006", "role": "support" }, { "claim_id": "ledger:p-017", "role": "support" }, { "claim_id": "ledger:p-020", "role": "support" }],
+    "confidence": 0.88, "lifecycle": { "status": "active" }, "version": "1.0",
+    "semantic_invariants": ["先轴线后机位的顺序不可倒置", "自查清单必须存在"],
+    "tags": ["分镜", "视听语法", "导演思维"], "subdomain": "视听语法", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "case/positive-reverse-shot", "type": "case", "title": "案例：经典对话戏正反拍",
+    "content": "《阿波麦托克斯》室内对话戏（李将军与格兰特）：主镜头（斜侧角全景）→ 李将军过肩 → 格兰特过肩 → 双方特写对剪。可迁移要点：①主镜头兜底保证可剪辑；②各自反应镜头独立观察（看见对白的单独反应）；③视点随镜头切换改变。",
+    "source_case": "《阿波麦托克斯》对话段落（电影镜头设计书中案例）",
+    "tier": "A",
+    "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-005", "role": "support" }, { "claim_id": "ledger:p-006", "role": "support" }],
+    "confidence": 0.83, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["案例", "正反拍", "视听语法"], "subdomain": "视听语法", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "data/aspect-ratio", "type": "data", "title": "画幅宽高比与竖屏适配",
+    "content": "主流宽高比：电影 2.39:1、电视/网络 16:9、移动短视频 9:16。竖屏构图要求主体居中偏上、信息竖向排列。",
+    "collected_at": "2026-08-01T00:00:00Z",
+    "tier": "C",
+    "source_books": [{ "ref": "镜头的语法（默卡多）", "chapter": "§宽高比" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-013", "role": "support" }, { "claim_id": "ledger:p-014", "role": "support" }],
+    "confidence": 0.76, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["画幅", "构图法则"], "subdomain": "构图法则", "created_at": "2026-08-22T08:00:00Z"
+  },
+  {
+    "id": "principle/unverified-rule", "type": "principle", "title": "三分法则（未验证惯例）",
+    "content": "三分法是最稳固的构图惯例——未找到权威出处，仅存公开讨论。",
+    "tier": "U",
+    "source_books": [{ "ref": "公开构图讨论（无权威出处）" }],
+    "evidence_refs": [{ "claim_id": "ledger:p-022", "role": "support" }],
+    "confidence": 0.35, "lifecycle": { "status": "active" }, "version": "1.0",
+    "tags": ["构图"], "subdomain": "构图法则", "created_at": "2026-08-22T08:00:00Z"
+  }
+]

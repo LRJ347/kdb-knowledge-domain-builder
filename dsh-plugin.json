@@ -1,0 +1,35 @@
+{
+  "id": "kb-builder",
+  "name": "知识域蒸馏构建器",
+  "version": "0.6.0",
+  "entry": "src/index.ts",
+  "description": "知识域蒸馏：领域数据包 → 可验证知识域（KDB v0.4：M1-M5 内核 + 知识治理 + 模型优先 + 规模化）。17 工具全部实现，宿主双通道（flash 提取 + v4-pro 仲裁），构建产物落盘前 JSON Schema 全量校验。",
+  "tools": [
+    { "name": "kb_plan",         "handler": "tools/kb_plan",         "status": "ready" },
+    { "name": "kb_assess",       "handler": "tools/kb_assess",       "status": "ready" },
+    { "name": "kb_build",        "handler": "tools/kb_build",        "status": "ready" },
+    { "name": "kb_verify",       "handler": "tools/kb_verify",       "status": "ready" },
+    { "name": "kb_query",        "handler": "tools/kb_query",        "status": "ready" },
+    { "name": "kb_status",       "handler": "tools/kb_status",       "status": "ready" },
+    { "name": "kb_conflict_act", "handler": "tools/kb_conflict_act", "status": "ready" },
+    { "name": "kb_inspect",      "handler": "tools/kb_inspect",      "status": "ready" },
+    { "name": "kb_feedback",     "handler": "tools/kb_feedback",     "status": "ready" },
+    { "name": "kb_gaps",         "handler": "tools/kb_gaps",         "status": "ready" },
+    { "name": "kb_evolve",       "handler": "tools/kb_evolve",       "status": "ready" },
+    { "name": "kb_archive",      "handler": "tools/kb_archive",      "status": "ready" },
+    { "name": "kb_update",       "handler": "tools/kb_update",       "status": "ready" },
+    { "name": "kb_identity",     "handler": "tools/kb_identity",     "status": "ready", "since": "v0.3", "note": "知识身份：单域 find/dupes" },
+    { "name": "kb_migrate",      "handler": "tools/kb_migrate",      "status": "ready", "since": "v0.3", "note": "迁移形式化：kid 回填首迁（dry-run 先行）" },
+    { "name": "kb_bench",        "handler": "tools/kb_bench",        "status": "ready", "since": "v0.3", "note": "KDB-Bench：模型优先五类+迁移抗性" },
+    { "name": "kb_rollback",     "handler": "tools/kb_rollback",     "status": "ready", "since": "v0.4", "note": "知识回滚：vault 快照恢复（bump 前留档）" }
+  ],
+  "permissions": {
+    "fs": ["read:any", "write:build-workspace", "write:registry"],
+    "llm": ["call"]
+  },
+  "build": {
+    "declaration": "scripts/build.sh（DSH_CHECKOUT 探测 + 本地 tsc → lib/）——dev_build_plugin 通道入口",
+    "verify": "npm run check（release-check：typecheck/validator/全量回归/verify-host/verify-faiss）",
+    "runtime_deps": "ajv + ajv-formats（构建产物校验）；faiss-node 可选（≥500k 域自动探测，缺失回退 LSH）"
+  }
+}

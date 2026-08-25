@@ -1,0 +1,13 @@
+{
+  "conflict_id": "cf-20260822-001",
+  "type": "contradiction",
+  "parties": ["principle/exposure-triangle", "principle/zone-system"],
+  "description": "曝光三角与区域曝光法在测光逻辑上存在冲突",
+  "status": "resolved",
+  "detected_at": "2026-08-22T08:00:00Z",
+  "detected_by": "auto-verifier",
+  "history": [
+    { "status": "pending", "at": "2026-08-22T08:00:00Z", "by": "auto-verifier" },
+    { "status": "resolved", "at": "2026-08-22T14:00:00Z", "by": "human:builder-001" }
+  ]
+}

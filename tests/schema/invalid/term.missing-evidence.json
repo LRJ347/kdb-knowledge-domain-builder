@@ -1,0 +1,9 @@
+{
+  "id": "term/over-the-shoulder",
+  "type": "term",
+  "title": "过肩镜头（OTS）",
+  "content": "越过角色肩部拍摄另一角色的镜头，三角机位系统基本机位之一。",
+  "tier": "A",
+  "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位" }],
+  "lifecycle": { "status": "active" }
+}

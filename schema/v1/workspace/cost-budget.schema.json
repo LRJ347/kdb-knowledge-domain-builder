@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/workspace/cost-budget.schema.json",
+  "title": "KDB cost_budget.yaml（构建预算声明）v1",
+  "description": "v0.3 声明式构建预算：kb_build 读取 cost_budget_path，calls/时长/成本 三护栏（超限即终止，原因结构化）。",
+  "type": "object",
+  "properties": {
+    "max_llm_calls": { "type": "integer", "minimum": 1, "description": "LLM 调用上限（默认 60）" },
+    "max_seconds": { "type": "integer", "minimum": 1, "description": "构建时长上限（秒，默认 600）" },
+    "max_cost_usd": { "type": "number", "minimum": 0, "description": "成本上限（calls × cost_per_call_usd_estimate 估算）" },
+    "cost_per_call_usd_estimate": { "type": "number", "minimum": 0, "description": "单次调用成本估算（美元）——用于 max_cost_usd 折算" },
+    "workers": { "type": "integer", "minimum": 1, "maximum": 8, "description": "v0.4 构建优化：entry-distill/verification 并发 worker（默认 4，上限 8）" },
+    "extractor": {
+      "type": "object",
+      "properties": {
+        "per_call_timeout_ms": { "type": "integer", "minimum": 1000, "description": "单次 LLM 调用超时（毫秒，默认 60000）" }
+      },
+      "additionalProperties": false
+    },
+    "note": { "type": "string", "description": "备注（人类/模型可读的预算说明）" }
+  },
+  "additionalProperties": false
+}

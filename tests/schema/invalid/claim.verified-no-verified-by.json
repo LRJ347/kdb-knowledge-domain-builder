@@ -1,0 +1,12 @@
+{
+  "claim_id": "ledger:001",
+  "claim_statement": "过肩镜头是三角机位系统基本机位之一",
+  "source_ref": { "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位" },
+  "chain_level": "L3",
+  "confidence_history": [{ "stage": "extract", "value": 0.6, "at": "2026-08-22T08:00:00Z" }],
+  "current_confidence": 0.6,
+  "status": "verified",
+  "tier_candidate": "A",
+  "role": "support",
+  "date": "2026-08-22T08:00:00Z"
+}

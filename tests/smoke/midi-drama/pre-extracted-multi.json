@@ -1,0 +1,241 @@
+{
+    "claims":  [
+                   {
+                       "claim_statement":  "摄像机画幅是二维窗口（frame），现实世界被记录为二维图形，纵深只是错觉",
+                       "source_ref":  {
+                                          "ref":  "镜头的语法（汤普森/鲍恩）",
+                                          "chapter":  "§1.1 给观众展示什么",
+                                          "pages":  "p4"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.85,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "景框内的空间即电影的世界；景框将电影与真实世界区隔（空间与时间的艺术）",
+                       "source_ref":  {
+                                          "ref":  "认识电影（贾内梯）",
+                                          "chapter":  "§2.1 景框",
+                                          "pages":  "p58-59"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.85,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "宽高比（aspect ratio）是画幅宽度与高度的比率，如 4:3、16:9；所有高清视频为 16:9",
+                       "source_ref":  {
+                                          "ref":  "镜头的语法（汤普森/鲍恩）",
+                                          "chapter":  "§1.2 宽高比",
+                                          "pages":  "p5-6"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.9,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "画面比例（aspect ratio）有多种；宽银幕前一般 1.33:1，现在主流 1.85:1（标准银幕）与 2.35:1（宽银幕）",
+                       "source_ref":  {
+                                          "ref":  "认识电影（贾内梯）",
+                                          "chapter":  "§2.1 景框",
+                                          "pages":  "p58-59"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.9,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "动作轴线原则（180°假想线原则）：剪辑系统中摄影机摆放最基本的法则，组织摄影机角度以维持一贯的银幕方向感与空间感",
+                       "source_ref":  {
+                                          "ref":  "从构思到银幕：电影镜头设计（卡茨）",
+                                          "chapter":  "§6.5 动作轴线原则",
+                                          "pages":  "p125"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.92,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "180°线/假想线/轴线（运动轴线）：尊重假想线并停留在 180°圆弧以内 → 银幕方向连贯",
+                       "source_ref":  {
+                                          "ref":  "镜头的语法（汤普森/鲍恩）",
+                                          "chapter":  "§4.3 银幕方向的连续性/轴线",
+                                          "pages":  "p89"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.88,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "中景（MS）是几乎最接近人类观察环境的景别，观察者与被摄对象距离约 1.52-3.04 米",
+                       "source_ref":  {
+                                          "ref":  "镜头的语法（汤普森/鲍恩）",
+                                          "chapter":  "§1.3 基本构建模块",
+                                          "pages":  "p8-9"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.85,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "空间距离关系（霍尔）：亲密距离≤46cm、个人距离 46cm-1.2m、社会距离 1.2-3.6m、公众距离 3.6-7.6m——景别暗指不同基调",
+                       "source_ref":  {
+                                          "ref":  "认识电影（贾内梯）",
+                                          "chapter":  "§2.4 距离关系",
+                                          "pages":  "p96-97"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.88,
+                       "role":  "support"
+                   },
+                   {
+                       "claim_statement":  "景别选择由导演/摄影师决定，决策问句『如果我是观众，我想看到的是什么』",
+                       "source_ref":  {
+                                          "ref":  "镜头的语法（汤普森/鲍恩）",
+                                          "chapter":  "§1.3 基本构建模块",
+                                          "pages":  "p10"
+                                      },
+                       "chain_level":  "L3",
+                       "confidence":  0.85,
+                       "role":  "support"
+                   }
+               ],
+    "drafts":  [
+                   {
+                       "id":  "draft-frame-window",
+                       "type":  "term",
+                       "title":  "画幅（frame / 景框）",
+                       "core":  "摄影机取景的二维窗口/景框内的空间即电影的世界；虚实区隔。",
+                       "detail":  "镜头的语法：纵深为错觉；认识电影：空间与时间的艺术。",
+                       "boundary":  [
+                                        "纵深错觉机制在第二章展开"
+                                    ],
+                       "counter_examples":  [
+
+                                            ],
+                       "evidence_pre":  [
+                                            "画幅",
+                                            "景框",
+                                            "二维"
+                                        ],
+                       "cross_books":  2,
+                       "subdomain":  "画幅与景别",
+                       "tags":  [
+                                    "画幅",
+                                    "景别"
+                                ]
+                   },
+                   {
+                       "id":  "draft-aspect-ratio",
+                       "type":  "concept",
+                       "title":  "宽高比（aspect ratio）",
+                       "core":  "画幅宽度与高度比率；历史 1.33:1→16:9（广电）/1.85:1、2.35:1（电影标准）。",
+                       "detail":  "两书独立论述同一概念（不同媒介谱系）。",
+                       "boundary":  [
+                                        "竖屏 9:16 未在两书展开"
+                                    ],
+                       "counter_examples":  [
+
+                                            ],
+                       "evidence_pre":  [
+                                            "宽高比",
+                                            "画面比例",
+                                            "16:9"
+                                        ],
+                       "cross_books":  2,
+                       "subdomain":  "画幅与景别",
+                       "tags":  [
+                                    "画幅",
+                                    "景别"
+                                ]
+                   },
+                   {
+                       "id":  "draft-axis-180",
+                       "type":  "concept",
+                       "title":  "动作轴线（180°假想线）",
+                       "core":  "180°假想线/轴线/运动轴线：机位停留在圆弧以内→银幕方向连贯；是剪刀原理下摄影机摆放最基本法则。",
+                       "detail":  "两书独立论述（卡茨称动摄影机摆放法则；镜头的语法称银幕方向基础）。",
+                       "boundary":  [
+                                        "越轴/跳轴的合法时机（建立新轴线）为后续章节"
+                                    ],
+                       "counter_examples":  [
+
+                                            ],
+                       "evidence_pre":  [
+                                            "轴线",
+                                            "假想线",
+                                            "180"
+                                        ],
+                       "cross_books":  2,
+                       "subdomain":  "构图语法",
+                       "tags":  [
+                                    "构图",
+                                    "镜头语法"
+                                ]
+                   },
+                   {
+                       "id":  "draft-shot-distancing",
+                       "type":  "principle",
+                       "title":  "景别即距离",
+                       "core":  "景别由观察距离决定：中景≈1.52-3.04m（社会距离带内）→最接近日常观察；景别暗指基调。",
+                       "detail":  "镜头的语法：中景最接近人类观察；认识电影：霍尔四距离（亲密/个人/社会/公众）→景别语义。",
+                       "boundary":  [
+                                        "被摄对象大小与镜头焦距也影响景别"
+                                    ],
+                       "counter_examples":  [
+
+                                            ],
+                       "evidence_pre":  [
+                                            "中景",
+                                            "距离",
+                                            "社会距离"
+                                        ],
+                       "cross_books":  2,
+                       "subdomain":  "构图语法",
+                       "tags":  [
+                                    "构图",
+                                    "镜头语法"
+                                ]
+                   },
+                   {
+                       "id":  "draft-viewer-first",
+                       "type":  "principle",
+                       "title":  "景别决策：观众视角优先",
+                       "core":  "景别选择问句『如果我是观众，我想看到什么』——观众体验最终建立在景别呈现上。",
+                       "detail":  "单书（镜头的语法 p10）——A 级（成熟规范）。",
+                       "boundary":  [
+                                        "仅覆盖景别选择，不覆盖整体叙事策略"
+                                    ],
+                       "counter_examples":  [
+
+                                            ],
+                       "evidence_pre":  [
+                                            "观众",
+                                            "景别选择"
+                                        ],
+                       "cross_books":  1,
+                       "subdomain":  "构图语法",
+                       "tags":  [
+                                    "构图",
+                                    "镜头语法"
+                                ]
+                   }
+               ],
+    "links":  [
+                  {
+                      "from":  "term/frame-window",
+                      "to":  "concept/aspect-ratio",
+                      "type":  "belongs_to"
+                  },
+                  {
+                      "from":  "concept/axis-180",
+                      "to":  "principle/shot-distancing",
+                      "type":  "uses"
+                  },
+                  {
+                      "from":  "principle/viewer-first",
+                      "to":  "principle/shot-distancing",
+                      "type":  "uses"
+                  }
+              ]
+}

@@ -1,0 +1,31 @@
+# ===== KDB 开源仓库排除（敏感/实验资产——永不入库） =====
+# 书文本与实验工作区（含用户书源/路径/日志）
+build-workspace/
+# 知识域产物（含书内容衍生——保持私有；开源只含代码与契约）
+domain-kit/
+registry/
+# 编译产物与依赖
+lib/
+node_modules/
+*.tsbuildinfo
+# 内部文档（含开发路径与书库信息）
+HANDOFF-CODEX.md
+KB-GUIDE-NEW-SESSION.md
+RUNTIME-SELF-LOOP.md
+KDB-A路径实验报告.md
+# 测试书源（真实书文本——请使用者自行放置合规书源）
+tests/smoke/midi-drama/sources/
+# 系统杂项
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+# 旧交付文档与本地工具（内部引述——非开源必要）· 双 lock（npm 单 lock）
+pnpm-lock.yaml
+M1-DELIVERY.md
+scripts/gen-delivery.mjs
+package-lock.json
+
+# ���Բ���ɸ��֡�������⣩
+tests/**/out/

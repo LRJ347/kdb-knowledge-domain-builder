@@ -1,0 +1,5 @@
+{
+  "from": "principle/low-angle-authority",
+  "to": "principle/high-angle-authority",
+  "type": "contradicts"
+}

@@ -1,0 +1,15 @@
+{
+  "pack_id": "minimal-demo-v1",
+  "domain": "最小演示域",
+  "version": "0.1.0",
+  "boundary": { "includes": ["演示子域"], "excludes": [] },
+  "authority": {
+    "S": "多书独立证据链 >=2", "A": "单书经典+案例印证", "B": "专家经验（署名）",
+    "C": "公开数据（带出处）", "U": "未验证【待查证】"
+  },
+  "sources": [
+    { "id": "demo-book", "type": "book", "path": "sources/books/demo.md", "format": "md",
+      "role": "核心教材", "meta": { "title": "演示书", "author": "Demo" }, "critical": true }
+  ],
+  "config": { "build_mode": "auto", "min_source_check": "warn", "max_rounds": 3, "review_cycle_days": 30, "target_tier_sa_ratio": 0.6 }
+}

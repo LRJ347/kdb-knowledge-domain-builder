@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/workspace/feedback.record.schema.json",
+  "title": "KDB 调用痕迹（workspace/feedback/{domain}-{date}.jsonl 每行一条）v1",
+  "description": "kb_feedback 落盘 schema（M1 定义、M3 分析）。P10：只写 workspace，永不进 domain-kit。analysis 字段 M3 由回流分析填充。",
+  "type": "object",
+  "required": ["trace_id", "timestamp", "consumer_id", "query", "resolved_entries", "entry_hits"],
+  "properties": {
+    "trace_id": { "type": "string", "pattern": "^t-[a-zA-Z0-9-]+$" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "consumer_id": { "type": "string", "description": "消费方标识（如 drama-director-agent-v1）" },
+    "query": {
+      "type": "object",
+      "required": ["text"],
+      "properties": {
+        "text": { "type": "string" },
+        "params": {
+          "type": "object",
+          "properties": {
+            "depth": { "type": "integer", "minimum": 1, "maximum": 3 },
+            "tier_floor": { "type": "string", "enum": ["S", "A", "B", "C", "U"] },
+            "max_results": { "type": "integer", "minimum": 1 },
+            "include_deprecated": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "resolved_entries": {
+      "type": "array",
+      "items": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" }
+    },
+    "entry_hits": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "clicked": { "type": "boolean" },
+          "dwell_ms": { "type": "integer", "minimum": 0 },
+          "copied": { "type": "boolean" },
+          "used": { "type": "boolean", "description": "是否被消费方实际使用（返工轮数/评审引用统计）" }
+        }
+      }
+    },
+    "user_feedback": {
+      "anyOf": [
+        { "type": "string", "enum": ["thumbs_up", "thumbs_down"] },
+        { "type": "null" }
+      ]
+    },
+    "runtime_case": {
+      "type": "object",
+      "description": "消费期客观回放结果；点击/无投诉不等于 confirmed。",
+      "required": ["result"],
+      "properties": {
+        "result": { "type": "string", "enum": ["confirmed", "refuted", "unclear"] },
+        "target_entry_ids": { "type": "array", "items": { "type": "string" } },
+        "target_kids": { "type": "array", "items": { "type": "string", "pattern": "^kid:[a-f0-9]{24}$" } },
+        "observed_outcome": { "type": "string" },
+        "evidence_ref": { "type": "string" },
+        "quality_score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "min_quality": { "type": "number", "minimum": 0, "maximum": 100 },
+        "evaluator": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "consumer_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "analysis": {
+      "type": "object",
+      "description": "M3 回流分析填充（使用率/淘汰候选/知识缺口）",
+      "properties": {
+        "usage_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "flagged": { "type": "string", "enum": ["core", "idle", "error-candidate"] }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "trace_id": "t-001",
+      "timestamp": "2026-08-22T14:00:00Z",
+      "consumer_id": "drama-director-agent-v1",
+      "query": { "text": "摄影构图三分法", "params": { "depth": 2, "tier_floor": "B" } },
+      "resolved_entries": ["principle/rule-of-thirds", "concept/composition"],
+      "entry_hits": {
+        "principle/rule-of-thirds": { "clicked": true, "dwell_ms": 4500, "copied": false, "used": true }
+      },
+      "user_feedback": null,
+      "consumer_version": "0.5.0"
+    }
+  ]
+}
