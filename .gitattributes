@@ -1,0 +1,6 @@
+
+# 强制 LF（YAML/JS——防 CRLF 转换损坏 CI 解析）
+* text=auto eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+
