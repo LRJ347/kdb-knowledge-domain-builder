@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/term.schema.json",
+  "title": "KDB 条目：术语（term）v1（引用 _base 共享定义）",
+  "description": "术语层。统一必填 9 字段（定义见 _base.schema.json——SSOT 去重）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^term/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "term" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "term/over-the-shoulder",
+      "type": "term",
+      "title": "过肩镜头（OTS）",
+      "content": "越过角色肩部拍摄另一角色的镜头，三角机位系统基本机位之一，常用于对话戏正反拍。",
+      "tier": "A",
+      "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位", "pages": "88-92" }],
+      "evidence_refs": [{ "claim_id": "ledger:001", "role": "support" }],
+      "confidence": 0.85,
+      "lifecycle": { "status": "active" },
+      "version": "1.0",
+      "tags": ["分镜", "机位"]
+    }
+  ]
+}

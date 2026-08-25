@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/ledger/index.schema.json",
+  "title": "KDB 账本索引（ledger/ledger-index.json）",
+  "description": "claim id → 文件+字节偏移，O(1) 定位。M1 仅 hashmap 实现；规模上万时 format 可平滑升级为 btree（消费端按 format 分派解析器）。entries 中 id 必须一一出现在本文件。",
+  "type": "object",
+  "required": ["format", "entries"],
+  "properties": {
+    "format": {
+      "type": "string",
+      "const": "hashmap",
+      "description": "M1 钉死为 hashmap；未来扩展允许 btree（届时 schema 升级并 bump schema_version）"
+    },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "offset"],
+        "properties": {
+          "file": {
+            "type": "string",
+            "enum": ["current.jsonl"],
+            "description": "M1 只有热文件；M4 归档后允许指向 archive/ 文件"
+          },
+          "offset": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      },
+      "description": "claim-id → {file, offset}"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "format": "hashmap",
+      "entries": {
+        "ledger:001": { "file": "current.jsonl", "offset": 1523 },
+        "ledger:002": { "file": "current.jsonl", "offset": 3487 }
+      }
+    }
+  ]
+}

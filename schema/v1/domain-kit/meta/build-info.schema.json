@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/meta/build-info.schema.json",
+  "title": "KDB 构建信息（meta/build-info.json）v1",
+  "description": "构建细节元数据（与四元版本分离：四元版本在 domain.yaml 权威声明；此处只存构建环境细节，供审计/复现诊断）。",
+  "type": "object",
+  "required": ["builder_version", "commit", "runtime", "build_time"],
+  "properties": {
+    "builder_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "commit": { "type": "string", "minLength": 1, "description": "构建器源码 commit（可复现溯源）" },
+    "runtime": {
+      "type": "object",
+      "required": ["node", "platform", "arch"],
+      "properties": {
+        "node": { "type": "string" },
+        "platform": { "type": "string" },
+        "arch": { "type": "string" }
+      }
+    },
+    "build_time": { "type": "string", "format": "date-time" },
+    "llm_calls": { "type": "integer", "minimum": 0, "description": "构建期 LLM 调用数（成本审计）" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "builder_version": "0.1.0",
+      "commit": "a1b2c3d",
+      "runtime": { "node": "v22.12.0", "platform": "win32", "arch": "x64" },
+      "build_time": "2026-08-22T14:00:00Z",
+      "llm_calls": 87
+    }
+  ]
+}

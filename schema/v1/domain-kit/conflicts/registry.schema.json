@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/conflicts/registry.schema.json",
+  "title": "KDB 冲突登记册（conflicts/registry.json）v1",
+  "description": "轻索引：指向 history/ 单文件（完整生命周期对象在 history/conflict-{id}.json）。与 domain.yaml.stats.conflicts 呼应。",
+  "type": "object",
+  "required": ["conflicts"],
+  "properties": {
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["conflict_id", "status", "parties", "detected_at", "history_file"],
+        "properties": {
+          "conflict_id": { "type": "string", "pattern": "^cf-\\d{8}-\\d{3}$" },
+          "status": { "type": "string", "enum": ["pending", "under_review", "resolved", "accepted", "stale"] },
+          "parties": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" }
+          },
+          "detected_at": { "type": "string", "format": "date-time" },
+          "history_file": { "type": "string", "pattern": "^history/conflict-\\d{8}-\\d{3}\\.json$" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "conflicts": [
+        {
+          "conflict_id": "cf-20260822-001", "status": "resolved",
+          "parties": ["principle/exposure-triangle", "principle/zone-system"],
+          "detected_at": "2026-08-22T08:00:00Z",
+          "history_file": "history/conflict-20260822-001.json"
+        }
+      ]
+    }
+  ]
+}

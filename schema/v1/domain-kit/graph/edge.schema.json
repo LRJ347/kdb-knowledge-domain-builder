@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/graph/edge.schema.json",
+  "title": "KDB 图边（graph/edges/*.jsonl 每行一条）v1",
+  "description": "六类边。contradicts 只存 {from,to,conflict_id}（检测信号与裁决结果物理分离：裁决在 conflicts/ 目录）；supersedes 是时间演化（from 被 to 替代），单次构建不假造，消费期 runtime cases 回放达标后由 kb_update 自动正式化（显式兼容工具仍可追加）。",
+  "type": "object",
+  "required": ["from", "to", "type"],
+  "properties": {
+    "from": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" },
+    "to": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" },
+    "type": { "type": "string", "enum": ["uses", "references", "evidence", "belongs_to", "contradicts", "supersedes"] },
+    "note": { "type": "string" },
+    "conflict_id": { "type": "string", "pattern": "^cf-\\d{8}-\\d{3}$", "description": "仅 contradicts：关联 conflicts/ 目录中的冲突记录" },
+    "date": { "type": "string", "format": "date", "description": "仅 supersedes：替代确立的日期" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "contradicts" } }, "required": ["type"] },
+      "then": { "required": ["conflict_id"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "supersedes" } }, "required": ["type"] },
+      "then": { "required": ["date"] }
+    }
+  ],
+  "additionalProperties": false,
+  "examples": [
+    { "from": "framework/storyboard-flow", "to": "principle/axis-180", "type": "uses" },
+    {
+      "from": "principle/low-angle-authority", "to": "principle/high-angle-authority",
+      "type": "contradicts", "conflict_id": "cf-20260822-001"
+    },
+    { "from": "principle/legacy-exposure", "to": "principle/zone-system", "type": "supersedes", "date": "2026-08-01" }
+  ]
+}

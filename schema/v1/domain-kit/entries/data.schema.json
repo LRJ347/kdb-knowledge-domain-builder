@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/data.schema.json",
+  "title": "KDB 条目：数据（data）v1（引用 _base 共享定义）",
+  "description": "数据层：行业数据/规律（带出处+采集日期）。collected_at 必填（时效即权威，freshness 读此字段）。统一必填 9 字段（定义见 _base.schema.json）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "collected_at", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^data/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "data" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "collected_at": { "type": "string", "format": "date-time", "description": "采集日期（过期数据由演化层降级/标注）" },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "data/pay-gate-ep10",
+      "type": "data",
+      "title": "付费卡点：第10集集中转化",
+      "content": "爆款短剧付费卡点多集中在第10集前后（视题材波动），首集免费+前10集引流为常见策略；转化率数据随平台政策变动，须年度复审。",
+      "collected_at": "2026-08-01T00:00:00Z",
+      "tier": "C",
+      "source_books": [{ "ref": "短剧行业观察2026Q2（公开报告）", "pages": "12-14" }],
+      "evidence_refs": [{ "claim_id": "ledger:040", "role": "support" }],
+      "confidence": 0.7,
+      "lifecycle": { "status": "active" },
+      "version": "1.0",
+      "tags": ["卡点", "短剧商业"]
+    }
+  ]
+}

@@ -2,8 +2,8 @@
 # 书文本与实验工作区（含用户书源/路径/日志）
 build-workspace/
 # 知识域产物（含书内容衍生——保持私有；开源只含代码与契约）
-domain-kit/
-registry/
+/domain-kit/
+/registry/
 # 编译产物与依赖
 lib/
 node_modules/
@@ -27,5 +27,5 @@ M1-DELIVERY.md
 scripts/gen-delivery.mjs
 package-lock.json
 
-# ���Բ���ɸ��֡�������⣩
+# ���Բ���ɸ��֡�������⣩
 tests/**/out/

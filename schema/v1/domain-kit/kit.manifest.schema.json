@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/kit.manifest.schema.json",
+  "title": "KDB 物理包描述（kit.manifest.json）v1",
+  "description": "物理包描述（与 domain.yaml 语义描述分离）：四元版本引用 + 全文件校验和。P8 可复现校验：任何文件被修改 → file_hashes 失配 → 消费端应降级/警告。",
+  "type": "object",
+  "required": ["domain_id", "knowledge_version", "schema_version", "builder_version", "verification_version", "file_hashes", "generated_at"],
+  "properties": {
+    "domain_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "knowledge_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "builder_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "verification_version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+    "file_hashes": {
+      "type": "object",
+      "additionalProperties": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+      "description": "相对路径 → sha256（不含本文件自身；含 domain.yaml/entries/graph/ledger/conflicts/index/QUALITY_REPORT）"
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "interop": {
+      "type": "object",
+      "properties": {
+        "cross_domain": {
+          "type": "string",
+          "enum": ["reference-only-via-kid"],
+          "description": "跨域互操作契约：外部域/代理只能按 kid 引用本域知识（reference），不得复制——P11 领域无感"
+        },
+        "kid_contract": {
+          "type": "string",
+          "description": "kid=type+规范化标题确定性哈希——同知识同 kid；跨域引用以 kid 为锚点（无本地路径/时间戳）"
+        },
+        "domain_scoped": { "type": "boolean", "description": "true = 单域配方（无域内跨域编排）" }
+      },
+      "description": "v0.4 跨域互操作声明：格式级支持（无需联邦编排层）"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "domain_id": "drama-short-v1",
+      "knowledge_version": "1.0.0",
+      "schema_version": "1.0.0",
+      "builder_version": "0.1.0",
+      "verification_version": "1.1.7",
+      "file_hashes": { "domain.yaml": "sha256:abc123def456abc123def456abc123def456abc123def456abc123def456abc1" },
+      "generated_at": "2026-08-22T14:00:00Z"
+    }
+  ]
+}

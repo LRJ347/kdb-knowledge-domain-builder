@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/meta/verification-history.schema.json",
+  "title": "KDB 验证史（meta/verification-history.json）v1",
+  "description": "版本验证史（v1.0 passed / v1.2 conditional …）。verification_version 每轮记录，支撑'为何当前版本可信'的审计回答。",
+  "type": "object",
+  "required": ["records"],
+  "properties": {
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["knowledge_version", "verification_version", "status", "verified_at"],
+        "properties": {
+          "knowledge_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "verification_version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$" },
+          "status": { "type": "string", "enum": ["passed", "conditional", "failed"] },
+          "verified_at": { "type": "string", "format": "date-time" },
+          "summary": { "type": "string", "description": "该轮验证摘要（通过/条件项/失败项）" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "records": [
+        {
+          "knowledge_version": "1.0.0", "verification_version": "1.1.7",
+          "status": "passed", "verified_at": "2026-08-22T14:00:00Z",
+          "summary": "四层验证全通过,V4 Gate pass"
+        }
+      ]
+    }
+  ]
+}

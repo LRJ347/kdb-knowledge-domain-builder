@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/ledger/index.schema.json",
+  "title": "KDB 账本索引（ledger/ledger-index.json）v1",
+  "description": "claim_id → 文件+字节偏移，O(1) 定位。M1 钉死 hashmap；规模上万时 format 可平滑升级 btree（schema_version 随之 bump）。entries.evidence_refs.claim_id 必须全部出现在本文件（P2 校验）。",
+  "type": "object",
+  "required": ["format", "entries"],
+  "properties": {
+    "format": { "type": "string", "const": "hashmap" },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["file", "offset"],
+        "properties": {
+          "file": { "type": "string", "enum": ["claims.jsonl"] },
+          "offset": { "type": "integer", "minimum": 0 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "format": "hashmap",
+      "entries": {
+        "ledger:001": { "file": "claims.jsonl", "offset": 1523 },
+        "ledger:002": { "file": "claims.jsonl", "offset": 3487 }
+      }
+    }
+  ]
+}

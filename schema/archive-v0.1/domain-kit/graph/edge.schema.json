@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/graph/edge.schema.json",
+  "title": "KDB 图边（graph/edges/*.jsonl 每行一条）",
+  "description": "五类边：uses（框架→原则，执行带出）/ references（原则→案例，佐证）/ evidence（框架→数据，支撑）/ contradicts（冲突，须带裁决）/ belongs_to（术语→概念归属）。文件按边类型分片（uses.jsonl/references.jsonl/evidence.jsonl/contradicts.jsonl/belongs_to.jsonl），消费端解析逻辑统一封装，不问物理格式。from/to 引用 entries/ 中条目 id。",
+  "type": "object",
+  "required": ["from", "to", "type"],
+  "properties": {
+    "from": {
+      "type": "string",
+      "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$"
+    },
+    "to": {
+      "type": "string",
+      "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["uses", "references", "evidence", "contradicts", "belongs_to"]
+    },
+    "note": { "type": "string", "description": "可选备注（如 belongs_to 的目标概念说明）" },
+    "resolution": {
+      "type": "string",
+      "description": "仅 contradicts 必填：冲突裁决（胜出方+理由，或 contextual 场景化裁决说明）"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "contradicts" } }, "required": ["type"] },
+      "then": { "required": ["resolution"] }
+    }
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "from": "framework/storyboard-flow",
+      "to": "principle/axis-180",
+      "type": "uses"
+    },
+    {
+      "from": "principle/low-angle-authority",
+      "to": "principle/high-angle-authority",
+      "type": "contradicts",
+      "resolution": "角度语义由故事前后关系决定（tier B 双方均不绝对成立）；以 concept/angle-semantics 为准"
+    },
+    {
+      "from": "term/over-the-shoulder",
+      "to": "concept/axis-180",
+      "type": "belongs_to"
+    }
+  ]
+}

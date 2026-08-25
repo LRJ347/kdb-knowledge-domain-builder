@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/domain.yaml.schema.json",
+  "title": "KDB domain-kit 域壳（domain.yaml）",
+  "description": "知识域包的身份与元数据。字段定义合并自 DESIGN v0.1 与 M1 裁定（compatibility/lifecycle/quality_gates/sandbox 为裁定新增）。引用关系：entries/*、graph/_meta、ledger、conflicts、index/* 均以本文件 domain_id 为根身份。",
+  "type": "object",
+  "required": [
+    "domain_id",
+    "domain",
+    "version",
+    "boundary",
+    "authority",
+    "validation",
+    "compatibility",
+    "lifecycle",
+    "quality_gates"
+  ],
+  "properties": {
+    "domain_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$",
+      "description": "域唯一标识（域-日期-版本），如 drama-short-v1"
+    },
+    "domain": {
+      "type": "string",
+      "minLength": 1,
+      "description": "人类可读域名"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "域版本（仅随知识变更/晋升 bump，与 schema_version 解耦）"
+    },
+    "created": { "type": "string", "format": "date-time" },
+    "updated": { "type": "string", "format": "date-time" },
+    "build_mode": {
+      "type": "string",
+      "enum": ["gate", "auto", "cond"],
+      "description": "构建时骨架闸门模式：gate 默认（阶段0确认）；auto 全自动；cond 仅 CONDITIONAL 时暂停"
+    },
+    "boundary": {
+      "type": "object",
+      "required": ["includes", "excludes"],
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "excludes": { "type": "array", "items": { "type": "string" }, "default": [] }
+      },
+      "description": "边界声明。子域划分必须由 includes 项决定（构建器不得自行拍板）"
+    },
+    "authority": {
+      "type": "object",
+      "required": ["S", "A", "B", "C", "U"],
+      "properties": {
+        "S": { "type": "string", "description": "多书独立证据链 >= 2" },
+        "A": { "type": "string", "description": "单书经典 + 案例印证" },
+        "B": { "type": "string", "description": "专家经验（署名）" },
+        "C": { "type": "string", "description": "公开数据（带出处）" },
+        "U": { "type": "string", "description": "未验证【待查证】" }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["v_ref", "v_real", "v_neg", "v_e2e", "v4_gate"],
+      "properties": {
+        "v_ref": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_real": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_neg": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_e2e": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v4_gate": { "type": "string", "enum": ["pass", "fail", "na"] }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["schema_version", "min_consumer_version"],
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "domain-kit 结构 schema 版本（与域版本解耦：schema 升级不强制 bump 域版本）"
+        },
+        "min_consumer_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "description": "消费端最低兼容版本"
+        }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["created_at", "last_verified_at", "next_review_due"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "last_verified_at": { "type": "string", "format": "date-time" },
+        "next_review_due": {
+          "type": "string",
+          "format": "date-time",
+          "description": "强制复审日期（防知识僵化；到期未复审 kb_status 应标注 STALE-REVIEW）"
+        }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "required": [
+        "traceability_rate",
+        "tier_sa_ratio",
+        "verification_pass_rate",
+        "conflict_explicit_rate",
+        "coverage_rate",
+        "dangling_rate",
+        "status"
+      ],
+      "properties": {
+        "traceability_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "溯源率，合格线 1.0" },
+        "tier_sa_ratio": { "type": "number", "minimum": 0, "maximum": 1, "description": "S+A 占比，合格线 0.6" },
+        "verification_pass_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "四层验证通过率，合格线 1.0" },
+        "conflict_explicit_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "冲突显式率，合格线 1.0" },
+        "coverage_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "boundary.includes 覆盖率，合格线 1.0" },
+        "dangling_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "悬挂率，合格线 0.0" },
+        "status": {
+          "type": "string",
+          "enum": ["PASSED", "CONDITIONAL", "FAILED"],
+          "description": "PASSED=可发布；CONDITIONAL=有未解决项但可消费（需显式标注）；FAILED=不出包"
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "required": ["enabled", "entry_count", "max_sandbox_age_days"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "entry_count": { "type": "integer", "minimum": 0 },
+        "max_sandbox_age_days": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "U 级条目在 sandbox 中最长停留天数；超期由 kb_update 清理并留痕"
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "entries": { "type": "integer", "minimum": 0 },
+        "tiers": {
+          "type": "object",
+          "properties": {
+            "S": { "type": "integer", "minimum": 0 },
+            "A": { "type": "integer", "minimum": 0 },
+            "B": { "type": "integer", "minimum": 0 },
+            "C": { "type": "integer", "minimum": 0 },
+            "U": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "conflicts": { "type": "integer", "minimum": 0 }
+      },
+      "description": "原始统计（quality_gates 为这层的推导 KPI，勿重复维护）"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "domain_id": "drama-short-v1",
+      "domain": "短剧导演",
+      "version": "1.0.0",
+      "build_mode": "gate",
+      "boundary": {
+        "includes": ["叙事结构", "分镜设计", "短剧商业"],
+        "excludes": ["摄影器材硬件", "演员经纪"]
+      },
+      "authority": {
+        "S": "多书独立证据链 >= 2",
+        "A": "单书经典 + 案例印证",
+        "B": "专家经验（署名）",
+        "C": "公开数据（带出处）",
+        "U": "未验证【待查证】"
+      },
+      "validation": { "v_ref": "done", "v_real": "done", "v_neg": "done", "v_e2e": "done", "v4_gate": "pass" },
+      "compatibility": { "schema_version": "1.0.0", "min_consumer_version": "0.5.0" },
+      "lifecycle": {
+        "created_at": "2026-08-22T08:00:00Z",
+        "last_verified_at": "2026-08-22T14:00:00Z",
+        "next_review_due": "2026-09-22T00:00:00Z"
+      },
+      "quality_gates": {
+        "traceability_rate": 1.0,
+        "tier_sa_ratio": 0.65,
+        "verification_pass_rate": 1.0,
+        "conflict_explicit_rate": 1.0,
+        "coverage_rate": 1.0,
+        "dangling_rate": 0.0,
+        "status": "PASSED"
+      },
+      "sandbox": { "enabled": true, "entry_count": 3, "max_sandbox_age_days": 30 },
+      "stats": { "entries": 132, "tiers": { "S": 40, "A": 52, "B": 25, "C": 10, "U": 5 }, "conflicts": 3 }
+    }
+  ]
+}

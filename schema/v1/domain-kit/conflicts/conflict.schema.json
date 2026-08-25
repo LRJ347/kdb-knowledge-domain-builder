@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/conflicts/conflict.schema.json",
+  "title": "KDB 冲突记录（conflicts/history/conflict-{id}.json = 单冲突全生命周期）v1",
+  "description": "冲突是生命周期对象不是配置文件。状态机：pending→under_review→resolved|accepted|stale。resolved=胜出裁决；accepted=multiple_valid（A 有效 B 有效合法并存）；stale=一方被删/大幅修改。resolution 仅 resolved/accepted 必填。",
+  "type": "object",
+  "required": ["conflict_id", "type", "parties", "description", "status", "detected_at", "detected_by", "history"],
+  "properties": {
+    "conflict_id": { "type": "string", "pattern": "^cf-\\d{8}-\\d{3}$" },
+    "type": { "const": "contradiction" },
+    "parties": {
+      "type": "array",
+      "minItems": 2,
+      "items": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" }
+    },
+    "description": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["pending", "under_review", "resolved", "accepted", "stale"] },
+    "detected_at": { "type": "string", "format": "date-time" },
+    "detected_by": { "type": "string" },
+    "resolution": {
+      "type": "object",
+      "required": ["strategy", "rationale", "resolved_by", "resolved_at"],
+      "properties": {
+        "strategy": { "type": "string", "enum": ["override", "merge", "contextual", "multiple_valid", "deprecated"] },
+        "winner": {
+          "anyOf": [
+            { "type": "string", "description": "胜出条目 id（override/contextual/deprecated 时）" },
+            {
+              "type": "array",
+              "items": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" },
+              "description": "multiple_valid 时双方并存（可空数组）"
+            }
+          ],
+          "description": "override/contextual/deprecated=字符串；merge/multiple_valid=数组（允许空）"
+        },
+        "rationale": { "type": "string", "minLength": 1, "description": "必须引用 ledger claim 或说明证据依据" },
+        "resolved_by": { "type": "string" },
+        "resolved_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["status", "at", "by"],
+        "properties": {
+          "status": { "type": "string", "enum": ["pending", "under_review", "resolved", "accepted", "stale"] },
+          "at": { "type": "string", "format": "date-time" },
+          "by": { "type": "string" }
+        }
+      },
+      "description": "状态变迁审计链（首条=detected 时 pending）"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "enum": ["resolved", "accepted"] } }, "required": ["status"] },
+      "then": { "required": ["resolution"] }
+    }
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "conflict_id": "cf-20260822-001",
+      "type": "contradiction",
+      "parties": ["principle/exposure-triangle", "principle/zone-system"],
+      "description": "曝光三角与区域曝光法在测光逻辑上存在冲突",
+      "status": "resolved",
+      "detected_at": "2026-08-22T08:00:00Z",
+      "detected_by": "auto-verifier",
+      "resolution": {
+        "strategy": "contextual", "winner": "",
+        "rationale": "区域曝光法在数字摄影时代更具实操性，详见 ledger:045",
+        "resolved_by": "human:builder-001", "resolved_at": "2026-08-22T14:00:00Z"
+      },
+      "history": [
+        { "status": "pending", "at": "2026-08-22T08:00:00Z", "by": "auto-verifier" },
+        { "status": "under_review", "at": "2026-08-22T09:00:00Z", "by": "human:builder-001" },
+        { "status": "resolved", "at": "2026-08-22T14:00:00Z", "by": "human:builder-001" }
+      ]
+    }
+  ]
+}

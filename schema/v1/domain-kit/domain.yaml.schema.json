@@ -1,0 +1,181 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/domain.yaml.schema.json",
+  "title": "KDB 域壳（domain.yaml）v1",
+  "description": "域壳 = 域的身份指纹。四元版本全部在此声明（唯一权威）：version=knowledge_version / compatibility.schema_version / builder_version / verification_version。meta/build-info.json 只存构建细节（commit/runtime/file_hashes），不重复四元版本。",
+  "type": "object",
+  "required": [
+    "domain_id", "domain", "version", "builder_version", "verification_version",
+    "boundary", "authority", "validation", "compatibility", "lifecycle",
+    "quality_gates", "sandbox"
+  ],
+  "properties": {
+    "domain_id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+    "domain": { "type": "string", "minLength": 1 },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$", "description": "knowledge_version（知识变更才 bump）" },
+    "builder_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "verification_version": { "type": "string", "pattern": "^\\d+\\.\\d+(\\.\\d+)?$", "description": "验证协议版本（绑定 EVALUATION_PROTOCOL，如 1.1.7）" },
+    "created": { "type": "string", "format": "date-time" },
+    "updated": { "type": "string", "format": "date-time" },
+    "build_mode": { "type": "string", "enum": ["gate", "auto", "cond"] },
+    "benchmark": {
+      "type": "object",
+      "properties": {
+        "probes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["query", "expected"],
+            "properties": {
+              "query": { "type": "string", "description": "迁移探针查询（换域表面后的问法，如「广告视频镜头设计」）" },
+              "expected": { "type": "array", "items": { "type": "string" }, "description": "期望命中的条目 id（原知识应被检索到）" }
+            },
+            "additionalProperties": false
+          },
+          "description": "v0.4 迁移抗性评测探针（领域语料，P11 领域无感——由域声明；无探针则评测跳过不拖总分）"
+        }
+      },
+      "additionalProperties": false
+    },
+    "boundary": {
+      "type": "object",
+      "required": ["includes", "excludes"],
+      "properties": {
+        "includes": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "excludes": { "type": "array", "items": { "type": "string" }, "default": [] }
+      },
+      "description": "子域划分唯一来源（构建器不得自行拍板）"
+    },
+    "authority": {
+      "type": "object",
+      "required": ["S", "A", "B", "C", "U"],
+      "properties": {
+        "S": { "type": "string" }, "A": { "type": "string" }, "B": { "type": "string" },
+        "C": { "type": "string" }, "U": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "validation": {
+      "type": "object",
+      "required": ["v_ref", "v_real", "v_neg", "v_e2e", "v4_gate"],
+      "properties": {
+        "v_ref": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_real": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_neg": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v_e2e": { "type": "string", "enum": ["done", "pending", "skipped"] },
+        "v4_gate": { "type": "string", "enum": ["pass", "fail", "na"] }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "required": ["schema_version", "min_consumer_version"],
+      "properties": {
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "min_consumer_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" }
+      }
+    },
+    "lifecycle": {
+      "type": "object",
+      "required": ["created_at", "last_verified_at", "next_review_due"],
+      "properties": {
+        "created_at": { "type": "string", "format": "date-time" },
+        "last_verified_at": { "type": "string", "format": "date-time" },
+        "next_review_due": { "type": "string", "format": "date-time", "description": "强制复审日（到期 kb_status 标 STALE-REVIEW）" }
+      }
+    },
+    "quality_gates": {
+      "type": "object",
+      "required": [
+        "traceability_rate", "tier_sa_ratio", "verification_pass_rate",
+        "conflict_explicit_rate", "coverage_rate", "dangling_rate",
+        "claim_multi_support_rate", "graph_health", "status"
+      ],
+      "properties": {
+        "traceability_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "tier_sa_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+        "verification_pass_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "verification_coverage": { "type": "number", "minimum": 0, "maximum": 1, "description": "有条目级验证结果的覆盖率；缺席不伪装成通过" },
+        "verification_completeness": { "type": "number", "minimum": 0, "maximum": 1, "description": "条目验证层无 na 的完整度；运行时逐步提升" },
+        "conflict_explicit_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "coverage_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "dangling_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "claim_multi_support_rate": { "type": "number", "minimum": 0, "maximum": 1, "description": "核心 claim 多源支持率（≥2 独立链占比），合格线 0.7" },
+        "source_entropy": { "type": "number", "minimum": 0, "maximum": 1, "description": "来源分布熵（v0.3 Firewall：<0.5 来源过于集中→WARN）" },
+        "firewall_verdict": { "type": "string", "enum": ["PASS", "WARN", "FAIL"], "description": "v0.3 知识污染检测判定（FAIL=阻断出包）" },
+        "graph_health": {
+          "type": "object",
+          "required": ["isolated_ratio", "dangling_edges", "cycles"],
+          "properties": {
+            "isolated_ratio": { "type": "number", "minimum": 0, "maximum": 1 },
+            "dangling_edges": { "type": "integer", "minimum": 0 },
+            "cycles": { "type": "integer", "minimum": 0 }
+          },
+          "description": "图健康：孤岛率/断链数/环数；全 0 或达阈值才通过"
+        },
+        "status": { "type": "string", "enum": ["PASSED", "CONDITIONAL", "FAILED"] }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "required": ["enabled", "entry_count", "max_sandbox_age_days"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "entry_count": { "type": "integer", "minimum": 0 },
+        "max_sandbox_age_days": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "freshness": {
+      "type": "object",
+      "description": "查看型指标（M3 起参与门禁判定）",
+      "properties": {
+        "age_days": { "type": "integer", "minimum": 0 },
+        "decay_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+        "score": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "properties": {
+        "entries": { "type": "integer", "minimum": 0 },
+        "tiers": {
+          "type": "object",
+          "properties": {
+            "S": { "type": "integer", "minimum": 0 }, "A": { "type": "integer", "minimum": 0 },
+            "B": { "type": "integer", "minimum": 0 }, "C": { "type": "integer", "minimum": 0 },
+            "U": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "conflicts": { "type": "integer", "minimum": 0 },
+        "claims": { "type": "integer", "minimum": 0 }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "domain_id": "drama-short-v1",
+      "domain": "短剧导演",
+      "version": "1.0.0",
+      "builder_version": "0.1.0",
+      "verification_version": "1.1.7",
+      "build_mode": "gate",
+      "boundary": { "includes": ["叙事结构", "分镜设计", "短剧商业"], "excludes": ["摄影器材硬件", "演员经纪"] },
+      "authority": { "S": "多书独立证据链 ≥2", "A": "单书经典+案例印证", "B": "专家经验（署名）", "C": "公开数据（带出处）", "U": "未验证【待查证】" },
+      "validation": { "v_ref": "done", "v_real": "done", "v_neg": "done", "v_e2e": "done", "v4_gate": "pass" },
+      "compatibility": { "schema_version": "1.0.0", "min_consumer_version": "0.5.0" },
+      "lifecycle": { "created_at": "2026-08-22T08:00:00Z", "last_verified_at": "2026-08-22T14:00:00Z", "next_review_due": "2026-09-22T00:00:00Z" },
+      "quality_gates": {
+        "traceability_rate": 1.0, "tier_sa_ratio": 0.65, "verification_pass_rate": 1.0,
+        "conflict_explicit_rate": 1.0, "coverage_rate": 1.0, "dangling_rate": 0.0,
+        "claim_multi_support_rate": 0.85,
+        "source_entropy": 0.72, "firewall_verdict": "PASS",
+        "graph_health": { "isolated_ratio": 0.0, "dangling_edges": 0, "cycles": 0 },
+        "status": "PASSED"
+      },
+      "sandbox": { "enabled": true, "entry_count": 3, "max_sandbox_age_days": 30 },
+      "freshness": { "age_days": 0, "decay_rate": 0.02, "score": 1.0 },
+      "stats": { "entries": 132, "tiers": { "S": 40, "A": 52, "B": 25, "C": 10, "U": 5 }, "conflicts": 3, "claims": 180 }
+    }
+  ]
+}

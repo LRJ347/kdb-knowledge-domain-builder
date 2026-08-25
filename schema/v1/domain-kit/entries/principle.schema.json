@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/principle.schema.json",
+  "title": "KDB 条目：原则（principle）v1（引用 _base 共享定义）",
+  "description": "原则层：可执行规则。semantic_invariants 可选（V4 审计）。统一必填 9 字段（定义见 _base.schema.json）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^principle/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "principle" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "semantic_invariants": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "蒸馏前定义（条件/因果方向/适用对象/反例），V4 验证对比材料"
+    },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "principle/hook-first-3s",
+      "type": "principle",
+      "title": "前3秒钩子原则",
+      "content": "竖屏短剧开播前 3 秒必须建立冲突/悬念（视觉或听觉），否则观众流失。钩子强度由明确问题或即时冲突驱动，规避慢热铺垫。",
+      "tier": "A",
+      "source_books": [{ "ref": "麦基·故事", "chapter": "§激励事件" }],
+      "evidence_refs": [{ "claim_id": "ledger:010", "role": "support" }, { "claim_id": "ledger:011", "role": "support" }],
+      "confidence": 0.88,
+      "lifecycle": { "status": "active" },
+      "semantic_invariants": ["3 秒内出现冲突", "冲突驱动而非背景铺垫"],
+      "version": "1.0",
+      "tags": ["钩子", "短剧"]
+    }
+  ]
+}

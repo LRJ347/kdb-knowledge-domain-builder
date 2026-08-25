@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/ledger/record.schema.json",
+  "title": "KDB 证据账本记录（ledger/current.jsonl 每行一条）",
+  "description": "证据账本：claim → 来源引用 → tier → 验证器 → 日期，审计链核心。entries/evidence 字段引用本文件 id。历史归档（M4）为压缩月文件，本 schema 同时约束热记录与归档记录。",
+  "type": "object",
+  "required": ["id", "claim", "source_ref", "tier", "verified_by", "date"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^ledger:[a-zA-Z0-9-]+$" },
+    "claim": { "type": "string", "minLength": 1, "description": "被验证的命题（原文/精炼转述）" },
+    "source_ref": {
+      "type": "object",
+      "required": ["ref"],
+      "properties": {
+        "ref": { "type": "string", "description": "书名/来源名+作者" },
+        "chapter": { "type": "string" },
+        "pages": { "type": "string" }
+      }
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["S", "A", "B", "C", "U"],
+      "description": "该 claim 的权威等级（与引用它的条目 tier 一致）"
+    },
+    "verified_by": {
+      "type": "string",
+      "enum": ["V-REF", "V-REAL", "V-NEG", "V-E2E", "V4-GATE", "manual"],
+      "description": "验证器（V4-GATE 表示通过语义不变量保真门禁）"
+    },
+    "date": { "type": "string", "format": "date-time" },
+    "status": {
+      "type": "string",
+      "enum": ["active", "archived", "superseded"],
+      "default": "active",
+      "description": "superseded=被新证据取代（保留留痕，不删除）"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "ledger:001",
+      "claim": "过肩镜头是三角机位系统基本机位之一",
+      "source_ref": { "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位", "pages": "88-92" },
+      "tier": "A",
+      "verified_by": "V-REF",
+      "date": "2026-08-22T08:00:00Z",
+      "status": "active"
+    }
+  ]
+}

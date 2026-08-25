@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/case.schema.json",
+  "title": "KDB 条目：案例（case）v1（引用 _base 共享定义）",
+  "description": "案例层：证据型实例，带可迁移要点（非剧情复述）。source_case 必填。统一必填 9 字段（定义见 _base.schema.json）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "source_case", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^case/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "case" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "source_case": { "type": "string", "minLength": 1, "description": "案例来源（剧集名+集数+平台 等）" },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "case/bazong-ep1",
+      "type": "case",
+      "title": "案例：霸总题材第一集钩子拆解",
+      "content": "前3秒：女主被甩耳光+画外『你不是我女儿』——即时冲突开场。可迁移要点：①钩子用动作+台词双通道；②信息缺口（身份疑问）留在集尾；③第1集结尾强制利益反转。",
+      "source_case": "某爆款霸总短剧·第1集（平台：抖音短剧）",
+      "tier": "B",
+      "source_books": [{ "ref": "爆款拆解#02（案例库）" }],
+      "evidence_refs": [{ "claim_id": "ledger:030", "role": "support" }],
+      "confidence": 0.78,
+      "lifecycle": { "status": "active" },
+      "version": "1.0",
+      "tags": ["案例", "钩子", "霸总"]
+    }
+  ]
+}

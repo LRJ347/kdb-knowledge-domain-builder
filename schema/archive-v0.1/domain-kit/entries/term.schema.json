@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/entries/term.schema.json",
+  "title": "KDB 条目：术语（term）",
+  "description": "术语层：概念名词定义，与行话对齐。引用：sources/evidence 指向 ledger，subdomain 引用 domain.yaml.boundary.includes 项。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "sources", "evidence", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^term/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "term" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1, "description": "纯知识内容（不掺注释/构建器信息）" },
+    "tier": { "type": "string", "enum": ["S", "A", "B", "C", "U"], "description": "权威等级，引用 domain.yaml.authority" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "ref": { "type": "string", "description": "书名/来源名 + 作者" },
+          "chapter": { "type": "string", "description": "章节" },
+          "pages": { "type": "string", "description": "页码" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ledger:" },
+      "description": "证据账本引用，必填（P2：无证据不入库）"
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "active": { "type": "boolean", "default": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string", "description": "所属子域（可选，须在 boundary.includes 内）" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "term/over-the-shoulder",
+      "type": "term",
+      "title": "过肩镜头（OTS）",
+      "content": "越过角色肩部拍摄另一角色的镜头，三角机位系统基本机位之一，常用于对话戏正反拍。",
+      "tier": "A",
+      "sources": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§镜头设计", "pages": "88-92" }],
+      "evidence": ["ledger:001"],
+      "version": "1.0",
+      "tags": ["分镜", "机位"]
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/entries/case.schema.json",
+  "title": "KDB 条目：案例（case）",
+  "description": "案例层：证据型实例，带可迁移要点（不是剧情复述）。source_case 必填（案例来源标识）。被 principle 通过 references 边引用。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "source_case", "tier", "sources", "evidence", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^case/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "case" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1, "description": "案例拆解 + 可迁移要点（要点必须显式写明，禁止纯剧情复述）" },
+    "source_case": { "type": "string", "minLength": 1, "description": "案例来源（如：剧集名+集数+平台）" },
+    "tier": { "type": "string", "enum": ["S", "A", "B", "C", "U"] },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "ref": { "type": "string" },
+          "chapter": { "type": "string" },
+          "pages": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ledger:" }
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "active": { "type": "boolean", "default": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "case/bazong-ep1",
+      "type": "case",
+      "title": "案例：霸总题材第一集钩子拆解",
+      "content": "前3秒：女主被甩耳光+画外『你不是我女儿』——即时冲突开场。可迁移要点：①钩子用动作+台词双通道；②信息缺口（身份疑问）留在集尾；③第1集结尾强制利益反转。",
+      "source_case": "某爆款霸总短剧·第1集（平台：抖音短剧）",
+      "tier": "B",
+      "sources": [{ "ref": "爆款拆解#02（案例收集）" }],
+      "evidence": ["ledger:030"],
+      "version": "1.0",
+      "tags": ["案例", "钩子", "霸总"]
+    }
+  ]
+}

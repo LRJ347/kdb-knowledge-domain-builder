@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/entries/concept.schema.json",
+  "title": "KDB 条目：概念（concept）",
+  "description": "概念层：方法论单元骨架（结构/理论），比术语承载更多结构信息，比原则少可执行性。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "sources", "evidence", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^concept/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "concept" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1 },
+    "tier": { "type": "string", "enum": ["S", "A", "B", "C", "U"] },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "ref": { "type": "string" },
+          "chapter": { "type": "string" },
+          "pages": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ledger:" }
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "active": { "type": "boolean", "default": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "concept/axis-180",
+      "type": "concept",
+      "title": "动作轴线（180度线）",
+      "content": "两人视线连线构成 180 度假想线；机位只能在轴线一侧半圆内布置，越轴=银幕方向错乱。跳轴唯一合法时机：建立新轴线时。",
+      "tier": "S",
+      "sources": [
+        { "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§3" },
+        { "ref": "镜头的语法（古斯塔沃·默卡多）", "chapter": "§对话与轴线" }
+      ],
+      "evidence": ["ledger:002", "ledger:003"],
+      "version": "1.0",
+      "tags": ["分镜", "轴线", "机位"]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/entries/data.schema.json",
+  "title": "KDB 条目：数据（data）",
+  "description": "数据层：行业数据/规律（带出处+采集日期）。collected_at 必填（数据时效即权威性）。被 framework 通过 evidence 边引用。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "collected_at", "tier", "sources", "evidence", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^data/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "data" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1, "description": "数据/规律内容（不允许无出处数字）" },
+    "collected_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "采集日期（数据层时效检查依据：过期数据应由演化层降级/标注）"
+    },
+    "tier": { "type": "string", "enum": ["S", "A", "B", "C", "U"] },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "ref": { "type": "string", "description": "数据出处（必须可核验）" },
+          "chapter": { "type": "string" },
+          "pages": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ledger:" }
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "active": { "type": "boolean", "default": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "data/pay-gate-ep10",
+      "type": "data",
+      "title": "付费卡点：第10集集中转化",
+      "content": "爆款短剧付费卡点多集中在第10集前后（视题材波动），首集免费+前10集引流为常见策略；转化率数据随平台政策变动，须年度复审。",
+      "collected_at": "2026-08-01T00:00:00Z",
+      "tier": "C",
+      "sources": [{ "ref": "短剧行业观察2026Q2（公开报告）", "pages": "12-14" }],
+      "evidence": ["ledger:040"],
+      "version": "1.0",
+      "tags": ["卡点", "短剧商业"]
+    }
+  ]
+}

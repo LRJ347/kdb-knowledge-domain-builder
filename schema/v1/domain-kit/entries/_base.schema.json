@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/_base.schema.json",
+  "title": "KDB 条目共享定义（_base）v1",
+  "description": "六类条目共用字段定义（SSOT 去重——P0 债务清理）。各类型文件以 $ref 引用本文件 definitions；引用时仅取字段定义，不取 additionalProperties（由各类型文件顶层严格化）。",
+  "definitions": {
+    "tier": {
+      "type": "string",
+      "enum": ["S", "A", "B", "C", "U"],
+      "description": "权威等级，引用 domain.yaml.authority"
+    },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1, "description": "纯知识内容（I 自述：没读过书的人能理解）" },
+    "source_books": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "book_id": { "type": "string", "description": "可选：指向 domain-pack sources 书 id" },
+          "ref": { "type": "string", "description": "书名/来源名+作者" },
+          "chapter": { "type": "string" },
+          "pages": { "type": "string" }
+        }
+      },
+      "description": "宏观出处（书目级；允许重复=多书支撑 → S 级）"
+    },
+    "evidence_refs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["claim_id"],
+        "properties": {
+          "claim_id": { "type": "string", "pattern": "^ledger:[a-zA-Z0-9-]+$" },
+          "role": { "type": "string", "enum": ["support", "oppose", "counter"], "default": "support" }
+        }
+      },
+      "description": "微观证据（claim 级引用；每条必须存在于 ledger-index——P2 先账后录）"
+    },
+    "confidence": { "type": "number", "minimum": 0, "maximum": 1, "description": "当前置信（§11.5 公式，禁止 extractor 自由填）" },
+    "verification_factor": { "type": "number", "minimum": 0, "maximum": 1, "description": "runtime cases 回放调制；缺省 1，不能替代书本证据" },
+    "lifecycle": {
+      "type": "object",
+      "required": ["status"],
+      "properties": {
+        "status": { "type": "string", "enum": ["active", "deprecated", "removed"] },
+        "deprecated_at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "description": "引用 conflicts/ 的 conflict_id 或手动说明" },
+        "replaced_by": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" }
+      }
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string", "description": "必须在 domain.yaml.boundary.includes 内或 _shared" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "kid": {
+      "type": "string",
+      "pattern": "^kid:[0-9a-f]{24}$",
+      "description": "v0.3 知识身份层：全局知识 ID（type+规范化标题的确定性哈希）——跨域/跨版本同一知识同 kid；旧包可缺省"
+    },
+    "fingerprint": {
+      "type": "string",
+      "description": "v0.3 知识身份层：语义指纹（type:canonicalTitle，kid 的输入）"
+    },
+    "provenance": {
+      "type": "object",
+      "required": ["birth"],
+      "properties": {
+        "birth": {
+          "type": "object",
+          "required": ["run", "extractor", "model", "prompt", "at"],
+          "properties": {
+            "run": { "type": "string", "description": "构建运行 id（runs/{domain}-{ts}）" },
+            "extractor": { "type": "string", "description": "提取器/管线版本标记" },
+            "model": { "type": "string", "description": "产生本知识时用的模型（旧包/工作台=pre-extracted）" },
+            "prompt": { "type": "string", "description": "提示词版本标记" },
+            "at": { "type": "string", "format": "date-time" }
+          }
+        },
+        "verification": {
+          "type": "object",
+          "required": ["protocol", "passed", "at"],
+          "properties": {
+            "protocol": { "type": "string", "description": "验证协议版本（SSOT：EVALUATION_PROTOCOL）" },
+            "passed": { "type": "boolean" },
+            "at": { "type": "string", "format": "date-time" }
+          }
+        }
+      },
+      "description": "v0.4 知识签名链：birth（谁产生）+ verification（谁验证）——模型升级时回答'是否旧模型幻觉'"
+    },
+    "frozen": {
+      "type": "object",
+      "required": ["at", "reason"],
+      "properties": {
+        "at": { "type": "string", "format": "date-time" },
+        "reason": { "type": "string", "description": "冻结原因（核心知识防漂移——只许 supersedes + 新版本）" }
+      },
+      "description": "v0.4 冻结协议：存在即冻结（kb_update 拒改）"
+    },
+    "entry_id": {
+      "type": "string",
+      "description": "各类型文件以 pattern 精确约束（^term/… 等）——本定义仅保证前缀形式合法（校验兜底）",
+      "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$"
+    }
+  }
+}

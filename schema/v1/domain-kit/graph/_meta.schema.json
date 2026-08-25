@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/graph/_meta.schema.json",
+  "title": "KDB 图谱元数据（graph/_meta.json）v1",
+  "description": "边存储元数据 + id→子域映射。节点数据派生自 entries/（不冗余）。单域无子域时 subdomain_map 可为空对象 {}。",
+  "type": "object",
+  "required": ["node_count", "edge_count", "checksum", "last_updated", "subdomain_map"],
+  "properties": {
+    "node_count": { "type": "integer", "minimum": 0 },
+    "edge_count": { "type": "integer", "minimum": 0 },
+    "edge_counts": {
+      "type": "object",
+      "properties": {
+        "uses": { "type": "integer", "minimum": 0 },
+        "references": { "type": "integer", "minimum": 0 },
+        "evidence": { "type": "integer", "minimum": 0 },
+        "belongs_to": { "type": "integer", "minimum": 0 },
+        "contradicts": { "type": "integer", "minimum": 0 },
+        "supersedes": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": false
+    },
+    "checksum": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "last_updated": { "type": "string", "format": "date-time" },
+    "subdomain_map": {
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "description": "entry-id → 子域标识（含 _shared）；单域无子域允许空对象 {}"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "node_count": 147, "edge_count": 318,
+      "edge_counts": { "uses": 120, "references": 80, "evidence": 60, "belongs_to": 49, "contradicts": 6, "supersedes": 3 },
+      "checksum": "sha256:abc123def456abc123def456abc123def456abc123def456abc123def456abc1",
+      "last_updated": "2026-08-22T14:00:00Z",
+      "subdomain_map": { "concept/axis-180": "photography", "principle/hook-first-3s": "_shared" }
+    }
+  ]
+}

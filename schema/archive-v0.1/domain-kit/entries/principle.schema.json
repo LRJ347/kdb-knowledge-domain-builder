@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/entries/principle.schema.json",
+  "title": "KDB 条目：原则（principle）",
+  "description": "原则层：可执行规则（配方/钩子/评审标准）。可被 framework 通过 uses 边引用，被 case 通过 references 边佐证。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "sources", "evidence", "version"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^principle/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "principle" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 200 },
+    "content": { "type": "string", "minLength": 1 },
+    "tier": { "type": "string", "enum": ["S", "A", "B", "C", "U"] },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["ref"],
+        "properties": {
+          "ref": { "type": "string" },
+          "chapter": { "type": "string" },
+          "pages": { "type": "string" }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "pattern": "^ledger:" }
+    },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+$" },
+    "active": { "type": "boolean", "default": true },
+    "tags": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "subdomain": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "principle/hook-first-3s",
+      "type": "principle",
+      "title": "前3秒钩子原则",
+      "content": "竖屏短剧开播前3秒必须建立冲突/悬念（视觉或听觉），否则观众流失。钩子强度由明确问题或即时冲突驱动，规避慢热铺垫。",
+      "tier": "A",
+      "sources": [{ "ref": "麦基·故事", "chapter": "§激励事件" }, { "ref": "爆款案例拆解#01（案例域）" }],
+      "evidence": ["ledger:010", "ledger:011"],
+      "version": "1.0",
+      "tags": ["钩子", "短剧"]
+    }
+  ]
+}

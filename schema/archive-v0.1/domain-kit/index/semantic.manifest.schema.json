@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://kdb.local/schema/domain-kit/index/semantic.manifest.schema.json",
+  "title": "KDB 语义索引清单（index/semantic/manifest.json）",
+  "description": "语义索引接口预留（M4 填充）。strategy 钉死为 recall_expander：语义永远是召回扩展器，非主检索通道；消费端读到 strategy != recall_expander 应拒绝加载（P1 语义不穿透 tier_floor）。M1 状态：provider=none，其余字段 null。",
+  "type": "object",
+  "required": ["provider", "embedding_model", "dimension", "index_path", "strategy"],
+  "properties": {
+    "provider": {
+      "type": "string",
+      "enum": ["none", "faiss", "pinecone", "milvus", "other"],
+      "description": "M1 恒为 none（未接入向量存储）"
+    },
+    "embedding_model": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ],
+      "description": "M4 填充，如 text-embedding-3-large"
+    },
+    "dimension": {
+      "anyOf": [
+        { "type": "integer", "minimum": 1 },
+        { "type": "null" }
+      ],
+      "description": "M4 填充，如 3072"
+    },
+    "index_path": {
+      "anyOf": [
+        { "type": "string", "minLength": 1 },
+        { "type": "null" }
+      ],
+      "description": "M4 填充，相对 domain-kit 根目录"
+    },
+    "strategy": {
+      "const": "recall_expander",
+      "description": "钉死：语义索引=召回扩展器。任何非此值 → 消费端拒绝加载"
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "provider": "none",
+      "embedding_model": null,
+      "dimension": null,
+      "index_path": null,
+      "strategy": "recall_expander"
+    }
+  ]
+}

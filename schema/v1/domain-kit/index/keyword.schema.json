@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/index/keyword.schema.json",
+  "title": "KDB 关键词索引（index/keyword.json）v1",
+  "description": "倒排索引：关键词/同义词/别名 → 条目 id。M1 唯一查询索引（tier 过滤用条目自身字段，不建冗余预过滤层）。",
+  "type": "object",
+  "required": ["format", "updated_at", "entries"],
+  "properties": {
+    "format": { "const": "inverted" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "entries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["ids"],
+        "properties": {
+          "ids": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string", "pattern": "^(term|concept|principle|framework|case|data)/[a-z0-9][a-z0-9-]*$" }
+          },
+          "aliases": { "type": "array", "items": { "type": "string" }, "description": "同义词/别名（查询归一化）" }
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "format": "inverted",
+      "updated_at": "2026-08-22T14:00:00Z",
+      "entries": {
+        "钩子": { "ids": ["principle/hook-first-3s", "concept/hook-machinery"], "aliases": ["悬念开场", "cliffhanger"] },
+        "轴线": { "ids": ["concept/axis-180", "term/over-the-shoulder"], "aliases": ["180度线", "动作轴线"] }
+      }
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/ledger/claim.schema.json",
+  "title": "KDB 证据账本（ledger/claims.jsonl 每行一条 = 一个 claim）v1",
+  "description": "claim = 原子事实（事实层唯一存储）。confidence_history 审计链（extract→filter→v4-gate…）；current_confidence 供条目直接读；status 生命周期：candidate/filtered/verified/rejected（rejected 保留审计，entries 禁引用）。chain_level 未声明按 L1 保守计（协议 §1.6）。",
+  "type": "object",
+  "required": ["claim_id", "claim_statement", "source_ref", "chain_level", "confidence_history", "current_confidence", "status", "date"],
+  "properties": {
+    "claim_id": { "type": "string", "pattern": "^ledger:[a-zA-Z0-9-]+$" },
+    "claim_statement": { "type": "string", "minLength": 1, "description": "来源证明了什么（原子陈述）" },
+    "source_ref": {
+      "type": "object",
+      "required": ["ref"],
+      "properties": { "ref": { "type": "string" }, "chapter": { "type": "string" }, "pages": { "type": "string" } }
+    },
+    "chain_level": {
+      "type": "string",
+      "enum": ["L0", "L1", "L2", "L3", "L4"],
+      "description": "来源独立性等级：L0 同作者改版 / L1 直接引用 / L2 间接引用(弱) / L3 独立理论 / L4 独立证据（最强）"
+    },
+    "confidence_history": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["stage", "value", "at"],
+        "properties": {
+          "stage": { "type": "string", "enum": ["extract", "filter-v1", "filter-v2", "filter-v3", "mb-check", "v4-gate", "manual"] },
+          "value": { "type": "number", "minimum": 0, "maximum": 1 },
+          "at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "description": "置信度演化审计链"
+    },
+    "current_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "status": { "type": "string", "enum": ["candidate", "filtered", "verified", "rejected"] },
+    "lifecycle": {
+      "type": "string",
+      "enum": ["active", "disputed", "deprecated", "withdrawn"],
+      "default": "active",
+      "description": "消费期生命周期（§11.4 双维度）：与构建期 status 正交。理论被替代时可 depot（deprecated/withdrawn）但保留证据凭据（historical）"
+    },
+    "tier_candidate": { "type": "string", "enum": ["S", "A", "B", "C", "U"], "description": "claim 级权威候选（最终 tier 由 entry 引用加权决定）" },
+    "verified_by": {
+      "type": "string",
+      "enum": ["V-REF", "V-REAL", "V-NEG", "V-E2E", "V4-GATE", "manual"],
+      "description": "验证器（status=verified 时必填，由 if/then 约束）"
+    },
+    "role": { "type": "string", "enum": ["support", "oppose", "counter"], "default": "support" },
+    "date": { "type": "string", "format": "date-time" },
+    "superseded_by": { "type": "string", "pattern": "^ledger:[a-zA-Z0-9-]+$", "description": "被新 claim 取代（保留留痕）" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" },
+      "description": "v0.4 跨源共识层：多源背书（独立源列表——跨书共识 claim 的异构溯源）"
+    },
+    "condition": { "type": "string", "description": "v0.5 原子化：适用条件/上下文（如'连续空间叙事中'）——核心断言独立于条件" },
+    "topic": { "type": "string", "description": "v0.5 原子化：主题槽（1-2 个精确词，如'摄影机位'/'对话调度'）——evidence 精确绑定与跨域联邦对齐" },
+    "consensus": {
+      "type": "object",
+      "required": ["member_count", "merged_from"],
+      "properties": {
+        "member_count": { "type": "integer", "minimum": 1 },
+        "merged_from": { "type": "array", "items": { "type": "string" }, "description": "被合并的碎片 claim_id（审计链）" }
+      },
+      "description": "v0.4 跨源共识层：共识审计"
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } }, "required": ["status"] },
+      "then": { "required": ["verified_by"] }
+    }
+  ],
+  "additionalProperties": false,
+  "examples": [
+    {
+      "claim_id": "ledger:001",
+      "claim_statement": "过肩镜头是三角机位系统基本机位之一",
+      "source_ref": { "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§三角机位", "pages": "88-92" },
+      "chain_level": "L3",
+      "confidence_history": [
+        { "stage": "extract", "value": 0.6, "at": "2026-08-22T08:00:00Z" },
+        { "stage": "v4-gate", "value": 0.85, "at": "2026-08-22T08:30:00Z" }
+      ],
+      "current_confidence": 0.85,
+      "status": "verified",
+      "tier_candidate": "A",
+      "verified_by": "V-REF",
+      "role": "support",
+      "date": "2026-08-22T08:00:00Z"
+    }
+  ]
+}

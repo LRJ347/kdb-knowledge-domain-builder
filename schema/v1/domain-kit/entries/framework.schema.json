@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/framework.schema.json",
+  "title": "KDB 条目：框架（framework）v1（引用 _base 共享定义）",
+  "description": "框架层：完整可执行流程。steps 必填（每步可判断完成标准）；semantic_invariants 可选。统一必填 9 字段（定义见 _base.schema.json）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "steps", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^framework/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "framework" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "E 段步骤化：每步可判断的完成标准，可含判停点"
+    },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "semantic_invariants": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "V4 审计：蒸馏前定义（条件/因果方向/适用对象/反例）"
+    },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "framework/storyboard-flow",
+      "type": "framework",
+      "title": "分镜设计流程",
+      "content": "把剧本段落转化为可拍摄、可剪辑的镜头序列。适用于对话戏与叙事戏。",
+      "steps": [
+        "读剧本划问答链（每镜头提问或回答；先答后问=制造悬念）",
+        "定视点（第一人称/受限第三人称/全知）",
+        "建轴线（主体视线连线，机位限定半圆一侧）",
+        "摆机位（三角系统：主镜头兜底+过肩/单人/特写正反拍）",
+        "按叙事功能选景别（情绪→特写；对话→中景；关系→全景）",
+        "写分镜表（先调度后编号，精确+清晰）",
+        "自查（轴线同侧/方向一致/视线匹配/主镜头存在/问答功能明确）"
+      ],
+      "tier": "A",
+      "source_books": [{ "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§影像化工作" }],
+      "evidence_refs": [{ "claim_id": "ledger:020", "role": "support" }],
+      "confidence": 0.9,
+      "lifecycle": { "status": "active" },
+      "semantic_invariants": ["步骤顺序不可倒置（先轴线后机位）", "自查清单必须存在"],
+      "version": "1.0",
+      "tags": ["分镜", "导演思维"]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "kb://schema/v1/domain-kit/entries/concept.schema.json",
+  "title": "KDB 条目：概念（concept）v1（引用 _base 共享定义）",
+  "description": "概念层：方法论单元骨架（结构/理论）。统一必填 9 字段（定义见 _base.schema.json）。",
+  "type": "object",
+  "required": ["id", "type", "title", "content", "tier", "source_books", "evidence_refs", "confidence", "lifecycle"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^concept/[a-z0-9][a-z0-9-]*$" },
+    "type": { "const": "concept" },
+    "title": { "$ref": "_base.schema.json#/definitions/title" },
+    "content": { "$ref": "_base.schema.json#/definitions/content" },
+    "tier": { "$ref": "_base.schema.json#/definitions/tier" },
+    "source_books": { "$ref": "_base.schema.json#/definitions/source_books" },
+    "evidence_refs": { "$ref": "_base.schema.json#/definitions/evidence_refs" },
+    "confidence": { "$ref": "_base.schema.json#/definitions/confidence" },
+    "verification_factor": { "$ref": "_base.schema.json#/definitions/verification_factor" },
+    "lifecycle": { "$ref": "_base.schema.json#/definitions/lifecycle" },
+    "version": { "$ref": "_base.schema.json#/definitions/version" },
+    "tags": { "$ref": "_base.schema.json#/definitions/tags" },
+    "subdomain": { "$ref": "_base.schema.json#/definitions/subdomain" },
+    "created_at": { "$ref": "_base.schema.json#/definitions/created_at" },
+    "kid": { "$ref": "_base.schema.json#/definitions/kid" },
+    "fingerprint": { "$ref": "_base.schema.json#/definitions/fingerprint" },
+    "provenance": { "$ref": "_base.schema.json#/definitions/provenance" },
+    "frozen": { "$ref": "_base.schema.json#/definitions/frozen" }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "id": "concept/axis-180",
+      "type": "concept",
+      "title": "动作轴线（180度线）",
+      "content": "两人视线连线构成 180 度假想线；机位只能在轴线一侧半圆内布置，越轴=银幕方向错乱。跳轴唯一合法时机：建立新轴线时。",
+      "tier": "S",
+      "source_books": [
+        { "ref": "从构思到银幕：电影镜头设计（卡茨）", "chapter": "§3" },
+        { "ref": "镜头的语法（默卡多）", "chapter": "§对话与轴线" }
+      ],
+      "evidence_refs": [{ "claim_id": "ledger:002", "role": "support" }, { "claim_id": "ledger:003", "role": "support" }],
+      "confidence": 0.92,
+      "lifecycle": { "status": "active" },
+      "version": "1.0",
+      "tags": ["分镜", "轴线", "构图法则"]
+    }
+  ]
+}
