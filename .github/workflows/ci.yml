@@ -16,7 +16,7 @@ jobs:
           node-version: 22
       - run: npm install --legacy-peer-deps
       - name: Typecheck
-        run: npx tsc -p tsconfig.json --noEmit
+        run: npx tsc -p tsconfig.ci.json --noEmit
       - name: Full regression (34+ suites)
         run: node scripts/release-check.mjs
 
