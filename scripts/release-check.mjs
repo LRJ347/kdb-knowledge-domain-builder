@@ -96,7 +96,7 @@ function finish() {
 }
 
 // 2 typecheck
-const typecheck = run('npx', ['tsc', '-p', 'tsconfig.json', '--noEmit']);
+const typecheck = run('npx', ['tsc', '-p', 'tsconfig.ci.json', '--noEmit']); // v0.6 开源：CI/独立环境用 ci 配置（peer 声明）——本地宿主持有真 peer 时 tsconfig.json 亦可
 report('typecheck(tsc --noEmit)', typecheck.ok, typecheck.ok ? '' : `status=${typecheck.status ?? 'null'} ${typecheck.out}`);
 // 3 validator
 for (const [name, args] of [['validator', ['tests/validator/run.mjs']], ['validator-ajv', ['tests/validator/run-ajv.mjs']]]) {
